@@ -4,20 +4,26 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://teochew.wiki',
 	integrations: [
 		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: 'Teochew Wiki',
+			defaultLocale: 'root',
+			locales: {
+				root: {
+					label: '简体中文',
+					lang: 'zh-CN',
+				},
+			},
 			sidebar: [
 				{
-					label: 'Guides',
+					label: '指南',
 					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
+						{ label: '示例词条', slug: 'guides/example' },
 					],
 				},
 				{
-					label: 'Reference',
+					label: '参考资料',
 					items: [{ autogenerate: { directory: 'reference' } }],
 				},
 			],
