@@ -1,0 +1,360 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORY_LIST, CATEGORIES } from '../lib/categories';
+import logoDark from '../assets/logo-dark.svg';
+import logoLight from '../assets/logo-light.svg';
+
+const allEntries = await getCollection('wiki');
+const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
+const featured = sorted.filter((entry) => entry.data.featured).slice(0, 4);
+
+const counts = new Map<string, number>();
+for (const entry of allEntries) {
+	counts.set(entry.data.category, (counts.get(entry.data.category) ?? 0) + 1);
+}
+---
+
+<BaseLayout title="Teochew.wiki">
+	<section class="hero">
+		<div class="container hero-inner">
+			<div class="eyebrow">OPEN-SOURCE CURATED KNOWLEDGE BASE · CC BY-SA 4.0</div>
+			<div class="hero-logo-wrap">
+				<img src={logoDark.src} alt="Teochew Wiki" class="hero-logo logo-light-only" />
+				<img src={logoLight.src} alt="Teochew Wiki" class="hero-logo logo-dark-only" />
+			</div>
+			<h1 class="hero-title">
+				用开放、有温度的文字，<br />为人类与 AI 记录真实的潮汕。
+			</h1>
+			<p class="hero-desc">
+				这不是冰冷的词条堆砌，而是一座持续生长的潮汕数字博物馆——以纯 Markdown 沉淀潮州话、工夫茶、海丝历史与民间非遗，并原生支持 <code>llms.txt</code>，让世界与 AI 读懂真正的「胶己人」。
+			</p>
+			<div class="hero-actions">
+				<a href="/wiki" class="btn btn-primary">进入知识库 →</a>
+				<a href="/about" class="btn btn-secondary">参与共建</a>
+				<a href="/llms.txt" class="btn btn-secondary">查看 llms.txt</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<div class="eyebrow">CURATED PILLARS</div>
+					<h2 class="section-title">四大文化板块</h2>
+				</div>
+				<a href="/wiki" class="section-more">浏览全部词条 →</a>
+			</div>
+
+			<div class="pillars-grid">
+				{CATEGORY_LIST.map((cat) => (
+					<a href={`/wiki#${cat.key}`} class="pillar-card">
+						<div class="pillar-top">
+							<span class="pillar-en" style={`color: ${cat.accent}`}>{cat.enName}</span>
+							<span class="pillar-count">{counts.get(cat.key) ?? 0} 篇</span>
+						</div>
+						<h3 class="pillar-name">{cat.name}</h3>
+						<p class="pillar-summary">{cat.summary}</p>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<div class="eyebrow">FEATURED ESSAYS</div>
+					<h2 class="section-title">精选策展词条</h2>
+				</div>
+			</div>
+
+			<div class="essays-grid">
+				{featured.map((entry) => {
+					const cat = CATEGORIES[entry.data.category];
+					return (
+						<a href={`/wiki/${entry.id}`} class="essay-card">
+							<div class="essay-meta">
+								<span class="essay-cat" style={`color: ${cat.accent}`}>{cat.name}</span>
+								<span>· {entry.data.readingTime}</span>
+							</div>
+							<h3 class="essay-title">{entry.data.title}</h3>
+							<p class="essay-desc">{entry.data.description}</p>
+							<span class="essay-read">阅读全文 →</span>
+						</a>
+					);
+				})}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="manifesto-box">
+				<div>
+					<div class="eyebrow">AI-NATIVE & OPEN COLLABORATION</div>
+					<h2 class="section-title">人人可编辑的潮汕单一真实来源（SSOT）</h2>
+					<p class="manifesto-text">
+						所有内容以标准化 Markdown 托管于 GitHub（<code>SateChan/teochew-wiki</code>），每次提交自动构建并同步更新 <code>/llms.txt</code>。无论是研究潮州话音韵的学者、整理家常粿品食谱的长辈，还是海外想了解家乡历史的新生代，都可以提交词条或来信至
+						<a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a>。
+					</p>
+				</div>
+				<div class="manifesto-actions">
+					<a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+						在 GitHub 参与编辑
+					</a>
+					<a href="mailto:contact@teochew.wiki" class="btn btn-secondary">
+						联系我们
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero {
+		padding: 72px 0 56px;
+		border-bottom: 1px solid var(--border);
+		background: radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 52%);
+	}
+
+	.hero-inner {
+		max-width: 820px;
+		margin: 0 auto;
+	}
+
+	.hero-logo-wrap {
+		margin: 20px 0 18px;
+	}
+
+	.hero-logo {
+		height: 76px;
+		width: auto;
+	}
+
+	.hero-title {
+		font-family: var(--font-serif);
+		font-size: clamp(1.9rem, 4vw, 2.85rem);
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+		margin: 0 0 18px;
+	}
+
+	.hero-desc {
+		font-size: 1.06rem;
+		color: var(--text-muted);
+		max-width: 64ch;
+		margin: 0 0 28px;
+	}
+
+	.hero-desc code {
+		font-family: var(--font-mono);
+		font-size: 0.9em;
+		padding: 2px 6px;
+		border-radius: 6px;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+
+	.section {
+		padding: 56px 0 0;
+	}
+
+	.section-head {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 16px;
+		margin-bottom: 24px;
+	}
+
+	.section-title {
+		font-family: var(--font-serif);
+		font-size: 1.6rem;
+		margin: 6px 0 0;
+	}
+
+	.section-more {
+		font-size: 0.92rem;
+		color: var(--accent);
+		font-weight: 500;
+	}
+
+	.pillars-grid {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.pillar-card {
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 22px;
+		transition: transform 0.16s ease, border-color 0.16s ease;
+	}
+
+	.pillar-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--accent);
+	}
+
+	.pillar-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 0.78rem;
+		margin-bottom: 10px;
+	}
+
+	.pillar-en {
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.pillar-count {
+		color: var(--text-faint);
+	}
+
+	.pillar-name {
+		font-family: var(--font-serif);
+		font-size: 1.18rem;
+		margin: 0 0 8px;
+	}
+
+	.pillar-summary {
+		font-size: 0.9rem;
+		color: var(--text-muted);
+		margin: 0;
+	}
+
+	.essays-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.essay-card {
+		display: flex;
+		flex-direction: column;
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 26px;
+		transition: transform 0.16s ease, border-color 0.16s ease;
+	}
+
+	.essay-card:hover {
+		transform: translateY(-2px);
+		border-color: var(--accent);
+	}
+
+	.essay-meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.82rem;
+		color: var(--text-faint);
+		margin-bottom: 10px;
+	}
+
+	.essay-cat {
+		font-weight: 600;
+	}
+
+	.essay-title {
+		font-family: var(--font-serif);
+		font-size: 1.3rem;
+		line-height: 1.35;
+		margin: 0 0 10px;
+	}
+
+	.essay-desc {
+		font-size: 0.95rem;
+		color: var(--text-muted);
+		margin: 0 0 18px;
+		flex: 1;
+	}
+
+	.essay-read {
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+
+	.manifesto-box {
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		padding: 32px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 28px;
+	}
+
+	.manifesto-text {
+		color: var(--text-muted);
+		max-width: 64ch;
+		margin: 12px 0 0;
+		font-size: 0.96rem;
+	}
+
+	.manifesto-text code {
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+		padding: 2px 6px;
+		border-radius: 6px;
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+	}
+
+	.manifesto-text a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.manifesto-actions {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		flex-shrink: 0;
+	}
+
+	@media (max-width: 960px) {
+		.pillars-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.manifesto-box {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.manifesto-actions {
+			flex-direction: row;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.hero {
+			padding: 48px 0 40px;
+		}
+		.hero-logo {
+			height: 58px;
+		}
+		.pillars-grid,
+		.essays-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

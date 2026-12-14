@@ -1,0 +1,203 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORY_LIST } from '../../lib/categories';
+
+const allEntries = await getCollection('wiki');
+const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="知识库目录" description="按潮州话、饮食与工夫茶、历史与海丝、民俗与非遗分类浏览 Teochew.wiki 全部词条。">
+	<div class="container wiki-index">
+		<header class="index-header">
+			<div>
+				<div class="eyebrow">KNOWLEDGE DIRECTORY</div>
+				<h1 class="index-title">潮汕知识库目录</h1>
+				<p class="index-subtitle">共收录 {allEntries.length} 篇策展词条，全部以开源 Markdown 维护。</p>
+			</div>
+			<div class="search-wrap">
+				<input
+					type="search"
+					id="wiki-search"
+					placeholder="搜索词条标题、关键词或标签…"
+					aria-label="搜索词条"
+				/>
+			</div>
+		</header>
+
+		<div class="category-sections">
+			{CATEGORY_LIST.map((cat) => {
+				const entries = sorted.filter((e) => e.data.category === cat.key);
+				return (
+					<section class="cat-block" id={cat.key} data-cat-block>
+						<div class="cat-head">
+							<span class="cat-en" style={`color: ${cat.accent}`}>{cat.enName}</span>
+							<h2>{cat.name}</h2>
+							<p>{cat.summary}</p>
+						</div>
+
+						<div class="cat-list">
+							{entries.map((entry) => (
+								<a
+									href={`/wiki/${entry.id}`}
+									class="wiki-row"
+									data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(' ')}`.toLowerCase()}
+								>
+									<div>
+										<h3>{entry.data.title}</h3>
+										<p>{entry.data.description}</p>
+									</div>
+									<div class="wiki-row-meta">
+										<span>{entry.data.readingTime}</span>
+										<span class="arrow">→</span>
+									</div>
+								</a>
+							))}
+						</div>
+					</section>
+				);
+			})}
+		</div>
+	</div>
+</BaseLayout>
+
+<script is:inline>
+	const input = document.getElementById('wiki-search');
+	input?.addEventListener('input', (e) => {
+		const q = e.target.value.trim().toLowerCase();
+		document.querySelectorAll('[data-cat-block]').forEach((block) => {
+			let visible = 0;
+			block.querySelectorAll('.wiki-row').forEach((row) => {
+				const hay = row.getAttribute('data-search') || '';
+				const match = !q || hay.includes(q);
+				row.style.display = match ? '' : 'none';
+				if (match) visible++;
+			});
+			block.style.display = visible > 0 ? '' : 'none';
+		});
+	});
+</script>
+
+<style>
+	.wiki-index {
+		padding: 48px 24px 0;
+	}
+
+	.index-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 20px;
+		padding-bottom: 28px;
+		border-bottom: 1px solid var(--border);
+		margin-bottom: 40px;
+	}
+
+	.index-title {
+		font-family: var(--font-serif);
+		font-size: 2.1rem;
+		margin: 6px 0 8px;
+	}
+
+	.index-subtitle {
+		color: var(--text-muted);
+		margin: 0;
+	}
+
+	.search-wrap input {
+		width: min(320px, 100%);
+		padding: 11px 16px;
+		border-radius: 999px;
+		border: 1px solid var(--border);
+		background: var(--bg-elevated);
+		color: var(--text);
+		font-size: 0.94rem;
+		outline: none;
+	}
+
+	.search-wrap input:focus {
+		border-color: var(--accent);
+	}
+
+	.category-sections {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+	}
+
+	.cat-block {
+		scroll-margin-top: 88px;
+	}
+
+	.cat-head {
+		margin-bottom: 16px;
+	}
+
+	.cat-en {
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.cat-head h2 {
+		font-family: var(--font-serif);
+		font-size: 1.45rem;
+		margin: 4px 0 6px;
+	}
+
+	.cat-head p {
+		color: var(--text-muted);
+		margin: 0;
+		font-size: 0.94rem;
+	}
+
+	.cat-list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.wiki-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 20px 24px;
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		transition: border-color 0.15s ease, transform 0.15s ease;
+	}
+
+	.wiki-row:hover {
+		border-color: var(--accent);
+		transform: translateY(-1px);
+	}
+
+	.wiki-row h3 {
+		font-family: var(--font-serif);
+		font-size: 1.15rem;
+		margin: 0 0 6px;
+	}
+
+	.wiki-row p {
+		color: var(--text-muted);
+		font-size: 0.92rem;
+		margin: 0;
+	}
+
+	.wiki-row-meta {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--text-faint);
+		font-size: 0.86rem;
+		flex-shrink: 0;
+	}
+
+	.wiki-row:hover .arrow {
+		color: var(--accent);
+	}
+</style>

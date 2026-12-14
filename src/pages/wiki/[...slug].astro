@@ -1,0 +1,345 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES, CATEGORY_LIST } from '../../lib/categories';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('wiki');
+	return entries.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const allEntries = await getCollection('wiki');
+const ordered = [...allEntries].sort((a, b) => {
+	const catOrder = ['language', 'food', 'history', 'culture'];
+	const diff = catOrder.indexOf(a.data.category) - catOrder.indexOf(b.data.category);
+	return diff !== 0 ? diff : a.data.order - b.data.order;
+});
+
+const currentIdx = ordered.findIndex((e) => e.id === entry.id);
+const prevEntry = currentIdx > 0 ? ordered[currentIdx - 1] : null;
+const nextEntry = currentIdx < ordered.length - 1 ? ordered[currentIdx + 1] : null;
+
+const cat = CATEGORIES[entry.data.category];
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/content/wiki/${entry.id}.md`;
+---
+
+<BaseLayout title={entry.data.title} description={entry.data.description}>
+	<div class="container reading-shell">
+		<aside class="sidebar" aria-label="知识库导航">
+			{CATEGORY_LIST.map((group) => {
+				const items = ordered.filter((e) => e.data.category === group.key);
+				return (
+					<div class="sidebar-group">
+						<div class="sidebar-label">{group.name}</div>
+						<ul>
+							{items.map((item) => (
+								<li>
+									<a
+										href={`/wiki/${item.id}`}
+										class={item.id === entry.id ? 'active' : undefined}
+									>
+										{item.data.title}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				);
+			})}
+		</aside>
+
+		<article class="article-main">
+			<div class="breadcrumbs">
+				<a href="/">首页</a>
+				<span>/</span>
+				<a href="/wiki">知识库</a>
+				<span>/</span>
+				<a href={`/wiki#${cat.key}`}>{cat.name}</a>
+			</div>
+
+			<header class="article-head">
+				<div class="eyebrow" style={`color: ${cat.accent}`}>{cat.name} · {entry.data.readingTime}</div>
+				<h1 class="article-title">{entry.data.title}</h1>
+				<p class="article-lead">{entry.data.description}</p>
+				{entry.data.tags.length > 0 && (
+					<div class="tag-row">
+						{entry.data.tags.map((tag) => (
+							<span class="tag">#{tag}</span>
+						))}
+					</div>
+				)}
+			</header>
+
+			<div class="prose">
+				<Content />
+			</div>
+
+			<div class="article-footer">
+				<a href={githubEditUrl} target="_blank" rel="noopener noreferrer" class="edit-link">
+					在 GitHub 上编辑此词条 ↗
+				</a>
+
+				<nav class="prev-next" aria-label="上下篇导航">
+					{prevEntry ? (
+						<a href={`/wiki/${prevEntry.id}`} class="pn-card">
+							<span class="pn-dir">← 上一篇</span>
+							<span class="pn-title">{prevEntry.data.title}</span>
+						</a>
+					) : <div />}
+
+					{nextEntry ? (
+						<a href={`/wiki/${nextEntry.id}`} class="pn-card pn-next">
+							<span class="pn-dir">下一篇 →</span>
+							<span class="pn-title">{nextEntry.data.title}</span>
+						</a>
+					) : <div />}
+				</nav>
+			</div>
+		</article>
+
+		<aside class="toc" aria-label="本页目录">
+			{tocHeadings.length > 0 && (
+				<div class="toc-inner">
+					<div class="toc-title">本页目录</div>
+					<ul>
+						{tocHeadings.map((h) => (
+							<li class={h.depth === 3 ? 'toc-sub' : undefined}>
+								<a href={`#${h.slug}`}>{h.text}</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+		</aside>
+	</div>
+</BaseLayout>
+
+<style>
+	.reading-shell {
+		display: grid;
+		grid-template-columns: 230px minmax(0, 1fr) 200px;
+		gap: 40px;
+		padding-top: 40px;
+		align-items: start;
+	}
+
+	.sidebar {
+		position: sticky;
+		top: 92px;
+		font-size: 0.88rem;
+		border-right: 1px solid var(--border);
+		padding-right: 20px;
+	}
+
+	.sidebar-group {
+		margin-bottom: 22px;
+	}
+
+	.sidebar-label {
+		font-weight: 600;
+		font-size: 0.78rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--text-faint);
+		margin-bottom: 8px;
+	}
+
+	.sidebar ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.sidebar li a {
+		display: block;
+		padding: 6px 10px;
+		border-radius: 8px;
+		color: var(--text-muted);
+		transition: background-color 0.12s ease, color 0.12s ease;
+	}
+
+	.sidebar li a:hover {
+		color: var(--text);
+		background: var(--bg-subtle);
+	}
+
+	.sidebar li a.active {
+		color: var(--accent);
+		background: var(--accent-soft);
+		font-weight: 600;
+	}
+
+	.article-main {
+		max-width: 68ch;
+		min-width: 0;
+	}
+
+	.breadcrumbs {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.84rem;
+		color: var(--text-faint);
+		margin-bottom: 18px;
+	}
+
+	.breadcrumbs a:hover {
+		color: var(--text);
+	}
+
+	.article-head {
+		padding-bottom: 24px;
+		margin-bottom: 28px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.article-title {
+		font-family: var(--font-serif);
+		font-size: clamp(1.75rem, 3vw, 2.35rem);
+		line-height: 1.25;
+		margin: 10px 0 12px;
+	}
+
+	.article-lead {
+		font-size: 1.05rem;
+		color: var(--text-muted);
+		margin: 0 0 14px;
+	}
+
+	.tag-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.tag {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+		padding: 3px 10px;
+		border-radius: 999px;
+	}
+
+	.article-footer {
+		margin-top: 48px;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+
+	.edit-link {
+		display: inline-block;
+		font-size: 0.9rem;
+		color: var(--accent);
+		font-weight: 500;
+		margin-bottom: 24px;
+	}
+
+	.prev-next {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+
+	.pn-card {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: 16px 18px;
+		border-radius: var(--radius);
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		transition: border-color 0.15s ease;
+	}
+
+	.pn-card:hover {
+		border-color: var(--accent);
+	}
+
+	.pn-next {
+		text-align: right;
+	}
+
+	.pn-dir {
+		font-size: 0.8rem;
+		color: var(--text-faint);
+	}
+
+	.pn-title {
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	.toc {
+		position: sticky;
+		top: 92px;
+		font-size: 0.84rem;
+	}
+
+	.toc-title {
+		font-weight: 600;
+		color: var(--text-faint);
+		margin-bottom: 10px;
+		font-size: 0.78rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+	}
+
+	.toc ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-left: 1px solid var(--border);
+	}
+
+	.toc li a {
+		display: block;
+		padding: 4px 0 4px 14px;
+		color: var(--text-muted);
+	}
+
+	.toc li.toc-sub a {
+		padding-left: 24px;
+		font-size: 0.8rem;
+	}
+
+	.toc li a:hover {
+		color: var(--text);
+	}
+
+	@media (max-width: 1080px) {
+		.reading-shell {
+			grid-template-columns: 210px minmax(0, 1fr);
+		}
+		.toc {
+			display: none;
+		}
+	}
+
+	@media (max-width: 780px) {
+		.reading-shell {
+			grid-template-columns: 1fr;
+			gap: 28px;
+		}
+		.sidebar {
+			position: static;
+			border-right: none;
+			border-bottom: 1px solid var(--border);
+			padding-right: 0;
+			padding-bottom: 16px;
+		}
+		.prev-next {
+			grid-template-columns: 1fr;
+		}
+		.pn-next {
+			text-align: left;
+		}
+	}
+</style>
