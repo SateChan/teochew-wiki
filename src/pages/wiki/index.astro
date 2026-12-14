@@ -7,13 +7,13 @@ const allEntries = await getCollection('wiki');
 const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="知識庫目錄" description="按潮州話、飲食與工夫茶、歷史與海絲、民俗與非遺分類瀏覽 Teochew.wiki 全部詞條。">
+<BaseLayout title="Wiki 目錄" description="按潮州話、飲食與工夫茶、歷史與海絲、民俗與非遺分類瀏覽 Teochew.wiki 全部詞條。">
 	<div class="container wiki-index">
 		<header class="index-header">
 			<div>
-				<div class="eyebrow">KNOWLEDGE DIRECTORY</div>
-				<h1 class="index-title">潮汕知識庫目錄</h1>
-				<p class="index-subtitle">共收錄 {allEntries.length} 篇策展詞條，全部以開源 Markdown 維護。</p>
+				<div class="eyebrow">WIKI DIRECTORY</div>
+				<h1 class="index-title">Wiki 目錄</h1>
+				<p class="index-subtitle">共收錄 {allEntries.length} 篇詞條。</p>
 			</div>
 			<div class="search-wrap">
 				<svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
