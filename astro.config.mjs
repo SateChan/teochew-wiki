@@ -13,7 +13,7 @@ export default defineConfig({
 				dark: './src/assets/logo-light.svg',
 				replacesTitle: true,
 			},
-			favicon: '/favicon.svg',
+			favicon: '/favicon.svg?v=2',
 			head: [
 				{
 					tag: 'link',
