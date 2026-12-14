@@ -32,7 +32,7 @@ const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/co
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
 	<div class="container reading-shell">
-		<aside class="sidebar" aria-label="知識庫導覽">
+		<aside class="sidebar" aria-label="Wiki 導覽">
 			{CATEGORY_LIST.map((group) => {
 				const items = ordered.filter((e) => e.data.category === group.key);
 				return (
@@ -57,9 +57,9 @@ const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/co
 
 		<article class="article-main">
 			<div class="breadcrumbs">
-				<a href="/">首頁</a>
+				<a href="/">頭箬</a>
 				<span>/</span>
-				<a href="/wiki">知識庫</a>
+				<a href="/wiki">Wiki</a>
 				<span>/</span>
 				<a href={`/wiki#${cat.key}`}>{cat.name}</a>
 			</div>
