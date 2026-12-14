@@ -4,7 +4,7 @@ export async function GET() {
 	const entries = await getCollection('wiki');
 	const baseUrl = 'https://teochew.wiki';
 
-	const staticPaths = ['/', '/wiki', '/about'];
+	const staticPaths = ['/', '/wiki', '/about', '/legal'];
 	const wikiPaths = entries.map((e) => `/wiki/${e.id}`);
 	const allPaths = [...staticPaths, ...wikiPaths];
 

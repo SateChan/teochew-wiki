@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="版權與隱私" description="Teochew.wiki 的版權授權聲明與隱私政策說明。">
+	<div class="container legal-wrap">
+		<header class="legal-head">
+			<div class="eyebrow">LEGAL & PRIVACY</div>
+			<h1>版權與隱私聲明</h1>
+			<p class="legal-lead">最後更新：2026 年 12 月</p>
+		</header>
+
+		<div class="prose">
+			<h2>一、版權聲明（Copyright &amp; License）</h2>
+			<p>
+				© 2026 <strong>Teochew.wiki</strong> 及全體貢獻者。除另有明確標註外，本站原創詞條與文檔內容均採用
+				<strong>CC BY-SA 4.0（知識共享署名-相同方式共享 4.0 國際許可協議）</strong> 開放授權：
+			</p>
+			<ul>
+				<li><strong>允許自由分享與演繹</strong>：您可以複製、轉載、引用或基於本站內容進行二次創作（包括用於 AI 檢索與研究）。</li>
+				<li><strong>署名與相同方式共享</strong>：使用時須註明出處「Teochew.wiki」並附帶原文鏈接；若進行修改或演繹，須採用相同的 CC BY-SA 4.0 協議分發。</li>
+				<li><strong>第三方內容與勘誤</strong>：部分歷史文獻、方言資料或圖片若涉及第三方版權，其權利仍歸原權利人所有。如有疏漏或版權疑義，請來信至 <a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a>，我們將及時核實並處理。</li>
+			</ul>
+
+			<h2>二、隱私政策（Privacy Policy）</h2>
+			<p>
+				<code>Teochew.wiki</code> 是一個純靜態開源知識庫，我們儘量減少一切不必要的數據收集：
+			</p>
+			<ul>
+				<li><strong>無賬號體系與無追蹤廣告</strong>：本站不設用戶註冊登錄，不使用商業廣告追蹤器或跨站追蹤 Cookie。</li>
+				<li><strong>本地偏好存儲</strong>：我們僅在您的瀏覽器本地 <code>localStorage</code> 中保存「淺色 / 深色模式」切換狀態，該信息不會上傳至任何服務器。</li>
+				<li><strong>基礎設施與字體服務</strong>：本站託管於 Cloudflare Pages，並通過 Google Fonts 加載芫荽體（Iansui）。在您訪問網頁時，相關網絡基礎設施會按行業常規處理必要的請求日誌（如 IP 地址與瀏覽器類型）以保障安全與正常分發。</li>
+				<li><strong>郵件聯繫</strong>：當您主動發送郵件至 <a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a> 時，您的郵箱地址與來信內容僅用於溝通與回覆，不會用於其他用途或向第三方出售。</li>
+			</ul>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.legal-wrap {
+		max-width: 740px;
+		padding-top: 48px;
+	}
+
+	.legal-head {
+		padding-bottom: 24px;
+		margin-bottom: 28px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.legal-head h1 {
+		font-family: var(--font-serif);
+		font-size: 2.1rem;
+		margin: 10px 0 10px;
+	}
+
+	.legal-lead {
+		font-size: 0.94rem;
+		color: var(--text-faint);
+		margin: 0;
+	}
+</style>
