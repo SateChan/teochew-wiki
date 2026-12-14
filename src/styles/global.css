@@ -397,6 +397,13 @@ main {
 	color: var(--text-faint);
 }
 
+.footer-bottom-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
 .footer-bottom a {
 	color: var(--text-muted);
 	text-decoration: underline;

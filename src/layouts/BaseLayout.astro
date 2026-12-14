@@ -90,7 +90,6 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 							<img src={logoLight.src} alt="Teochew Wiki" class="footer-logo logo-dark-only" />
 						</a>
 						<p class="footer-tagline">開源、AI-friendly 的潮汕文化與方言知識庫</p>
-						<div class="footer-license">© 2026 Teochew.wiki · CC BY-SA 4.0</div>
 					</div>
 
 					<div>
@@ -100,17 +99,15 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 							<li><a href="/wiki">全部詞條</a></li>
 							<li><a href="/wiki#language">潮州話與方言</a></li>
 							<li><a href="/wiki#food">飲食與工夫茶</a></li>
-							<li><a href="/wiki#history">歷史與海絲</a></li>
-							<li><a href="/wiki#culture">民俗與非遺</a></li>
 						</ul>
 					</div>
 
 					<div>
-						<h3 class="footer-col-title">資料與索引</h3>
+						<h3 class="footer-col-title">文化專題</h3>
 						<ul class="footer-col-list">
+							<li><a href="/wiki#history">歷史與海絲</a></li>
+							<li><a href="/wiki#culture">民俗與非遺</a></li>
 							<li><a href="/llms.txt">llms.txt</a></li>
-							<li><a href="/sitemap.xml">Sitemap</a></li>
-							<li><a href="/robots.txt">robots.txt</a></li>
 						</ul>
 					</div>
 
@@ -118,7 +115,6 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 						<h3 class="footer-col-title">參與</h3>
 						<ul class="footer-col-list">
 							<li><a href="/about">關於與共建</a></li>
-							<li><a href="/legal">版權與隱私</a></li>
 							<li><a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></li>
 							<li><a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a></li>
 						</ul>
@@ -126,7 +122,13 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 				</div>
 
 				<div class="footer-bottom">
-					<span>以傳統漢字（zh-teo）記錄潮汕</span>
+					<div class="footer-bottom-links">
+						<span>© 2026 Teochew.wiki · CC BY-SA 4.0</span>
+						<span aria-hidden="true">|</span>
+						<a href="/legal">版權與隱私</a>
+						<span aria-hidden="true">|</span>
+						<a href="/sitemap.xml">網站地圖</a>
+					</div>
 					<span>
 						字體採用 <a href="https://github.com/ButTaiwan/iansui" target="_blank" rel="noopener noreferrer">芫荽體（Iansui）</a>
 					</span>
