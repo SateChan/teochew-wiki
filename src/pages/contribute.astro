@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="相輔" description="一起相輔完善 Teochew.wiki：在 GitHub 編輯詞條、來信投稿或勘誤。">
+	<div class="container contribute-wrap">
+		<header class="contribute-head">
+			<div class="eyebrow">CONTRIBUTE</div>
+			<h1>相輔</h1>
+			<p class="contribute-lead">
+				潮州話裡，「相輔」（sio-hu）是互相幫忙、一起出力的意思。Teochew.wiki 是一座眾人合寫的潮汕文化記錄，歡迎每一位「膠己人」與關心潮汕的朋友來搭把手。
+			</p>
+		</header>
+
+		<div class="prose">
+			<h2>怎麼相輔？</h2>
+			<ul>
+				<li>
+					<strong>在 GitHub 編輯詞條</strong>：直接向
+					<a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer">SateChan/teochew-wiki</a>
+					的 <code>src/content/wiki/</code> 提交新增或修訂即可。
+				</li>
+				<li>
+					<strong>來信投稿或勘誤</strong>：如果不熟悉 GitHub，直接將文字、史料、音韻考證或圖片線索寄到
+					<a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a>。
+				</li>
+			</ul>
+
+			<h2>歡迎補充這些內容</h2>
+			<ul>
+				<li><strong>潮州話與俗語</strong>：各地口音差異、老俗語、歇後語與日常說法。</li>
+				<li><strong>家常食譜與風物</strong>：粿品、家常菜、工夫茶俗與街頭老味道。</li>
+				<li><strong>地方史與民俗</strong>：老屋祠堂、僑批往事、節慶習俗與非遺技藝。</li>
+				<li><strong>勘誤與潤色</strong>：錯別字、用詞、出處補註或更地道的表達。</li>
+			</ul>
+
+			<h2>版權說明</h2>
+			<p>
+				除另有說明外，所有投稿內容均按 <strong>CC BY-SA 4.0（知識共享署名-相同方式共享）</strong> 協議開放。如需署名，請在投稿時註明您希望顯示的名字。
+			</p>
+		</div>
+
+		<div class="contribute-actions">
+			<a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+				在 GitHub 參與編輯
+			</a>
+			<a href="mailto:contact@teochew.wiki" class="btn btn-secondary">
+				來信投稿
+			</a>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.contribute-wrap {
+		max-width: 740px;
+		padding-top: 48px;
+	}
+
+	.contribute-head {
+		padding-bottom: 24px;
+		margin-bottom: 28px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.contribute-head h1 {
+		font-family: var(--font-serif);
+		font-size: 2.1rem;
+		margin: 10px 0 12px;
+	}
+
+	.contribute-lead {
+		font-size: 1.06rem;
+		color: var(--text-muted);
+		margin: 0;
+	}
+
+	.contribute-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 32px;
+	}
+</style>
