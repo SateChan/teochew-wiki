@@ -62,18 +62,22 @@ const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
 </BaseLayout>
 
 <script is:inline>
-	const input = document.getElementById('wiki-search');
-	input?.addEventListener('input', (e) => {
-		const q = e.target.value.trim().toLowerCase();
-		document.querySelectorAll('[data-cat-block]').forEach((block) => {
-			let visible = 0;
-			block.querySelectorAll('.wiki-row').forEach((row) => {
-				const hay = row.getAttribute('data-search') || '';
-				const match = !q || hay.includes(q);
-				row.style.display = match ? '' : 'none';
-				if (match) visible++;
+	document.addEventListener('astro:page-load', () => {
+		const input = document.getElementById('wiki-search');
+		if (!input || input.dataset.bound) return;
+		input.dataset.bound = '1';
+		input.addEventListener('input', (e) => {
+			const q = e.target.value.trim().toLowerCase();
+			document.querySelectorAll('[data-cat-block]').forEach((block) => {
+				let visible = 0;
+				block.querySelectorAll('.wiki-row').forEach((row) => {
+					const hay = row.getAttribute('data-search') || '';
+					const match = !q || hay.includes(q);
+					row.style.display = match ? '' : 'none';
+					if (match) visible++;
+				});
+				block.style.display = visible > 0 ? '' : 'none';
 			});
-			block.style.display = visible > 0 ? '' : 'none';
 		});
 	});
 </script>
