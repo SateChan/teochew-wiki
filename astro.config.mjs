@@ -9,9 +9,21 @@ export default defineConfig({
 		starlight({
 			title: 'Teochew Wiki',
 			logo: {
-				src: './src/assets/logo.png',
+				light: './src/assets/logo-dark.svg',
+				dark: './src/assets/logo-light.svg',
+				replacesTitle: true,
 			},
-			favicon: '/favicon.png',
+			favicon: '/favicon.svg',
+			head: [
+				{
+					tag: 'link',
+					attrs: {
+						rel: 'apple-touch-icon',
+						sizes: '180x180',
+						href: '/apple-touch-icon.png',
+					},
+				},
+			],
 			defaultLocale: 'root',
 			locales: {
 				root: {
