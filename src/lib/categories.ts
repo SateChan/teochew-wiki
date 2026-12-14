@@ -34,7 +34,7 @@ export const CATEGORIES: Record<CategoryKey, CategoryMeta> = {
 		key: 'culture',
 		name: '民俗與非遺',
 		enName: 'Folklore & Craft',
-		summary: '英歌舞的鼓點、營老爺的煙火、潮劇唱腔以及嵌瓷木雕裡的匠心。',
+		summary: '英歌舞的鼓點、營老爺的煙火、潮劇唱腔以及嵌瓷木雕裏的匠心。',
 		accent: '#065F46',
 	},
 };
