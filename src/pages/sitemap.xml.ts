@@ -4,14 +4,14 @@ export async function GET() {
 	const entries = await getCollection('wiki');
 	const baseUrl = 'https://teochew.wiki';
 
-	const staticPaths = ['/', '/wiki', '/about', '/contribute', '/thanks', '/legal'];
-	const wikiPaths = entries.map((e) => `/wiki/${e.id}`);
+	const staticPaths = ['/', '/wiki/', '/about/', '/contribute/', '/thanks/', '/legal/'];
+	const wikiPaths = entries.map((e) => `/wiki/${e.id}/`);
 	const allPaths = [...staticPaths, ...wikiPaths];
 
 	const urls = allPaths
 		.map((path) => {
-			const loc = `${baseUrl}${path === '/' ? '/' : path}`;
-			const priority = path === '/' ? '1.0' : path === '/wiki' ? '0.9' : '0.8';
+			const loc = `${baseUrl}${path}`;
+			const priority = path === '/' ? '1.0' : path === '/wiki/' ? '0.9' : '0.8';
 			return `  <url>\n    <loc>${loc}</loc>\n    <priority>${priority}</priority>\n  </url>`;
 		})
 		.join('\n');

@@ -1,49 +1,24 @@
-# Starlight Starter Kit: Basics
+# Teochew.wiki
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+面向人類與 AI 的開源潮汕文化、潮州話、飲食與歷史知識庫（CC BY-SA 4.0）。
 
-```
-npm create astro@latest -- --template starlight
-```
+- **網站**：[https://teochew.wiki/](https://teochew.wiki/)
+- **Wiki 目錄**：[https://teochew.wiki/wiki/](https://teochew.wiki/wiki/)
+- **AI 索引**：[https://teochew.wiki/llms.txt](https://teochew.wiki/llms.txt)
+- **參與相輔**：[https://teochew.wiki/contribute/](https://teochew.wiki/contribute/)
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 本地開發
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```bash
+npm install
+npm run dev
+npm run build
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## 參與編輯
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+詞條正文位於 `src/content/wiki/`，按 `language`、`food`、`history`、`culture` 四大板塊組織。歡迎直接提交 Pull Request，或來信至 `contact@teochew.wiki`。
 
-Static assets, like favicons, can be placed in the `public/` directory.
+## 版權協議
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+除另有說明外，本站原創內容採用 **CC BY-SA 4.0（知識共享署名-相同方式共享 4.0）** 協議開放。

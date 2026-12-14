@@ -7,16 +7,23 @@ import logoLight from '../assets/logo-light.svg';
 interface Props {
 	title: string;
 	description?: string;
+	noindex?: boolean;
+	ogType?: 'website' | 'article';
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
 	title,
 	description = 'Teochew.wiki — 面向人類與 AI 的潮汕文化、潮州話、飲食與歷史知識庫。',
+	noindex = false,
+	ogType = 'website',
+	jsonLd,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 const pageTitle = title === 'Teochew.wiki' ? 'Teochew.wiki' : `${title} | Teochew.wiki`;
 const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').toString();
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -26,12 +33,19 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{pageTitle}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalUrl} />
-		<meta property="og:type" content="website" />
+		{noindex ? (
+			<meta name="robots" content="noindex, follow" />
+		) : (
+			<link rel="canonical" href={canonicalUrl} />
+		)}
+		<meta property="og:type" content={ogType} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalUrl} />
+		{!noindex && <meta property="og:url" content={canonicalUrl} />}
 		<meta property="og:image" content="https://teochew.wiki/icon-512.png" />
+		{jsonLdList.map((schema) => (
+			<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+		))}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,9 +78,9 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 
 				<nav class="nav-links" aria-label="主導覽">
 					<a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>頭箬</a>
-					<a href="/wiki" aria-current={currentPath.startsWith('/wiki') ? 'page' : undefined}>Wiki</a>
-					<a href="/about" aria-current={currentPath.startsWith('/about') ? 'page' : undefined}>關於</a>
-					<a href="/contribute" aria-current={currentPath.startsWith('/contribute') ? 'page' : undefined}>相輔</a>
+					<a href="/wiki/" aria-current={currentPath.startsWith('/wiki') ? 'page' : undefined}>Wiki</a>
+					<a href="/about/" aria-current={currentPath.startsWith('/about') ? 'page' : undefined}>關於</a>
+					<a href="/contribute/" aria-current={currentPath.startsWith('/contribute') ? 'page' : undefined}>相輔</a>
 					<button
 						type="button"
 						class="theme-btn"
@@ -104,33 +118,33 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 						<h3 class="footer-col-title">探索</h3>
 						<ul class="footer-col-list">
 							<li><a href="/">頭箬</a></li>
-							<li><a href="/wiki">全部詞條</a></li>
-							<li><a href="/about">關於</a></li>
+							<li><a href="/wiki/">全部詞條</a></li>
+							<li><a href="/about/">關於</a></li>
 						</ul>
 					</div>
 
 					<div>
 						<h3 class="footer-col-title">文化專題</h3>
 						<ul class="footer-col-list">
-							<li><a href="/wiki#language">潮州話與方言</a></li>
-							<li><a href="/wiki#food">飲食與工夫茶</a></li>
-							<li><a href="/wiki#history">歷史與海絲</a></li>
-							<li><a href="/wiki#culture">民俗與非遺</a></li>
+							<li><a href="/wiki/#language">潮州話與方言</a></li>
+							<li><a href="/wiki/#food">飲食與工夫茶</a></li>
+							<li><a href="/wiki/#history">歷史與海絲</a></li>
+							<li><a href="/wiki/#culture">民俗與非遺</a></li>
 						</ul>
 					</div>
 
 					<div>
 						<h3 class="footer-col-title">相輔</h3>
 						<ul class="footer-col-list">
-							<li><a href="/contribute">如何相輔</a></li>
+							<li><a href="/contribute/">如何相輔</a></li>
 							<li><a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></li>
 							<li><a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a></li>
 						</ul>
 
 						<h3 class="footer-col-title" style="margin-top: 24px;">感謝</h3>
 						<ul class="footer-col-list">
-							<li><a href="/thanks#fonts">字體</a></li>
-							<li><a href="/thanks#tools">工具</a></li>
+							<li><a href="/thanks/#fonts">字體</a></li>
+							<li><a href="/thanks/#tools">工具</a></li>
 						</ul>
 					</div>
 				</div>
@@ -139,7 +153,7 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 					<div class="footer-bottom-links">
 						<span>© 2026 Teochew.wiki · CC BY-SA 4.0</span>
 						<span aria-hidden="true">|</span>
-						<a href="/legal">版權與隱私</a>
+						<a href="/legal/">版權與隱私</a>
 						<span aria-hidden="true">|</span>
 						<a href="/sitemap.xml">網站地圖</a>
 						<span aria-hidden="true">|</span>

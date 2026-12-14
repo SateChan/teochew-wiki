@@ -43,7 +43,7 @@ const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
 						<div class="cat-list">
 							{entries.map((entry) => (
 								<a
-									href={`/wiki/${entry.id}`}
+									href={`/wiki/${entry.id}/`}
 									class="wiki-row"
 									data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(' ')}`.toLowerCase()}
 								>

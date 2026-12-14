@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="頁面未找到" description="抱歉，您訪問的頁面不存在或已移動。" noindex={true}>
+	<div class="container not-found-wrap">
+		<div class="eyebrow">404 NOT FOUND</div>
+		<h1>找無這頁</h1>
+		<p class="not-found-lead">
+			您訪問的頁面可能已移除、更改了地址，或暫時無法訪問。
+		</p>
+		<div class="not-found-actions">
+			<a href="/" class="btn btn-primary">返回頭箬 →</a>
+			<a href="/wiki/" class="btn btn-secondary">瀏覽 Wiki 目錄</a>
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.not-found-wrap {
+		max-width: 740px;
+		padding-top: 72px;
+		padding-bottom: 48px;
+	}
+
+	.not-found-wrap h1 {
+		font-family: var(--font-serif);
+		font-size: 2.2rem;
+		margin: 10px 0 14px;
+	}
+
+	.not-found-lead {
+		font-size: 1.04rem;
+		color: var(--text-muted);
+		margin: 0 0 28px;
+	}
+
+	.not-found-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+</style>

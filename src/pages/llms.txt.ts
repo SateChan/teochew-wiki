@@ -10,7 +10,7 @@ export async function GET() {
 		'',
 		'> 面向人類與 AI 的潮汕文化、潮州話、飲食與歷史開源知識庫（CC BY-SA 4.0）。',
 		'',
-		'- Website: https://teochew.wiki',
+		'- Website: https://teochew.wiki/',
 		'- GitHub: https://github.com/SateChan/teochew-wiki',
 		'- Contact: contact@teochew.wiki',
 		'',
@@ -25,7 +25,7 @@ export async function GET() {
 		const items = sorted.filter((e) => e.data.category === cat.key);
 		for (const item of items) {
 			lines.push(
-				`- [${item.data.title}](https://teochew.wiki/wiki/${item.id}): ${item.data.description}`
+				`- [${item.data.title}](https://teochew.wiki/wiki/${item.id}/): ${item.data.description}`
 			);
 		}
 		lines.push('');

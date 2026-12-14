@@ -13,9 +13,17 @@ const counts = new Map<string, number>();
 for (const entry of allEntries) {
 	counts.set(entry.data.category, (counts.get(entry.data.category) ?? 0) + 1);
 }
+const websiteSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	name: 'Teochew.wiki',
+	url: 'https://teochew.wiki/',
+	description: 'Teochew.wiki — 面向人類與 AI 的潮汕文化、潮州話、飲食與歷史知識庫。',
+	inLanguage: 'zh-Hant',
+};
 ---
 
-<BaseLayout title="Teochew.wiki">
+<BaseLayout title="Teochew.wiki" jsonLd={websiteSchema}>
 	<section class="hero">
 		<div class="container hero-inner">
 			<div class="eyebrow">OPEN-SOURCE TEOCHEW WIKI · CC BY-SA 4.0</div>
@@ -30,8 +38,8 @@ for (const entry of allEntries) {
 				這不是冰冷的詞條堆砌，而是一座持續生長的潮汕數字博物館——記錄潮州話、工夫茶、海絲歷史與民間非遺，讓世界與 AI 讀懂真正的「膠己人」。
 			</p>
 			<div class="hero-actions">
-				<a href="/wiki" class="btn btn-primary">進入 Wiki →</a>
-				<a href="/contribute" class="btn btn-secondary">來相輔</a>
+				<a href="/wiki/" class="btn btn-primary">進入 Wiki →</a>
+				<a href="/contribute/" class="btn btn-secondary">來相輔</a>
 			</div>
 		</div>
 	</section>
@@ -43,12 +51,12 @@ for (const entry of allEntries) {
 					<div class="eyebrow">EXPLORE</div>
 					<h2 class="section-title">四大文化板塊</h2>
 				</div>
-				<a href="/wiki" class="section-more">瀏覽全部詞條 →</a>
+				<a href="/wiki/" class="section-more">瀏覽全部詞條 →</a>
 			</div>
 
 			<div class="pillars-grid">
 				{CATEGORY_LIST.map((cat) => (
-					<a href={`/wiki#${cat.key}`} class="pillar-card">
+					<a href={`/wiki/#${cat.key}`} class="pillar-card">
 						<div class="pillar-top">
 							<span class="pillar-en" style={`color: ${cat.accent}`}>{cat.enName}</span>
 							<span class="pillar-count">{counts.get(cat.key) ?? 0} 篇</span>
@@ -74,7 +82,7 @@ for (const entry of allEntries) {
 				{featured.map((entry) => {
 					const cat = CATEGORIES[entry.data.category];
 					return (
-						<a href={`/wiki/${entry.id}`} class="essay-card">
+						<a href={`/wiki/${entry.id}/`} class="essay-card">
 							<div class="essay-meta">
 								<span class="essay-cat" style={`color: ${cat.accent}`}>{cat.name}</span>
 								<span>· {entry.data.readingTime}</span>
