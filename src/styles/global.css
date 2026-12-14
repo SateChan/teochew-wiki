@@ -74,6 +74,47 @@ html.theme-animating *::after {
 	}
 }
 
+/* Reading Progress Bar */
+.scroll-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 2.5px;
+	background: var(--accent);
+	transform-origin: left center;
+	transform: scaleX(0);
+	z-index: 60;
+	pointer-events: none;
+	opacity: 0.9;
+}
+
+/* Non-linear Scroll Reveal */
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(22px) scale(0.988);
+	transition:
+		opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: opacity, transform;
+}
+
+[data-reveal].is-visible {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+	.scroll-progress {
+		display: none;
+	}
+}
+
 body {
 	margin: 0;
 	min-height: 100vh;
