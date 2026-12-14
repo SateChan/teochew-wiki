@@ -8,6 +8,10 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Teochew Wiki',
+			logo: {
+				src: './src/assets/logo.png',
+			},
+			favicon: '/favicon.png',
 			defaultLocale: 'root',
 			locales: {
 				root: {
