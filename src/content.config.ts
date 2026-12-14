@@ -8,7 +8,7 @@ const wiki = defineCollection({
 		description: z.string(),
 		category: z.enum(['language', 'food', 'history', 'culture']),
 		order: z.number().default(99),
-		readingTime: z.string().default('5 分钟'),
+		readingTime: z.string().default('5 分鐘'),
 		featured: z.boolean().default(false),
 		tags: z.array(z.string()).default([]),
 	}),

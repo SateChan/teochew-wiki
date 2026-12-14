@@ -11,30 +11,30 @@ export interface CategoryMeta {
 export const CATEGORIES: Record<CategoryKey, CategoryMeta> = {
 	language: {
 		key: 'language',
-		name: '潮州话与方言',
+		name: '潮州話與方言',
 		enName: 'Language',
-		summary: '保留古汉语八音系统与文白异读的南国雅言，收录拼音、俗语与日常会话。',
+		summary: '保留古漢語八音系統與文白異讀的南國雅言，收錄拼音、俗語與日常會話。',
 		accent: '#9A3412',
 	},
 	food: {
 		key: 'food',
-		name: '饮食与工夫茶',
+		name: '飲食與工夫茶',
 		enName: 'Cuisine & Tea',
-		summary: '从一壶三杯的工夫茶道到牛肉火锅、粿品与生腌，记录潮汕人的味觉哲学。',
+		summary: '從一壺三杯的工夫茶道到牛肉火鍋、粿品與生醃，記錄潮汕人的味覺哲學。',
 		accent: '#B45309',
 	},
 	history: {
 		key: 'history',
-		name: '历史与海丝',
+		name: '歷史與海絲',
 		enName: 'History',
-		summary: '韩江流域的古城文脉、红头船出海与跨洋过番的潮人华侨记忆。',
+		summary: '韓江流域的古城文脈、紅頭船出海與跨洋過番的潮人華僑記憶。',
 		accent: '#1E40AF',
 	},
 	culture: {
 		key: 'culture',
-		name: '民俗与非遗',
+		name: '民俗與非遺',
 		enName: 'Folklore & Craft',
-		summary: '英歌舞的鼓点、营老爷的烟火、潮剧唱腔以及嵌瓷木雕里的匠心。',
+		summary: '英歌舞的鼓點、營老爺的煙火、潮劇唱腔以及嵌瓷木雕裡的匠心。',
 		accent: '#065F46',
 	},
 };

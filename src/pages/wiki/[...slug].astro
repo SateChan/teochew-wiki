@@ -32,7 +32,7 @@ const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/co
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
 	<div class="container reading-shell">
-		<aside class="sidebar" aria-label="知识库导航">
+		<aside class="sidebar" aria-label="知識庫導覽">
 			{CATEGORY_LIST.map((group) => {
 				const items = ordered.filter((e) => e.data.category === group.key);
 				return (
@@ -57,9 +57,9 @@ const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/co
 
 		<article class="article-main">
 			<div class="breadcrumbs">
-				<a href="/">首页</a>
+				<a href="/">首頁</a>
 				<span>/</span>
-				<a href="/wiki">知识库</a>
+				<a href="/wiki">知識庫</a>
 				<span>/</span>
 				<a href={`/wiki#${cat.key}`}>{cat.name}</a>
 			</div>
@@ -83,10 +83,10 @@ const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/co
 
 			<div class="article-footer">
 				<a href={githubEditUrl} target="_blank" rel="noopener noreferrer" class="edit-link">
-					在 GitHub 上编辑此词条 ↗
+					在 GitHub 上編輯此詞條 ↗
 				</a>
 
-				<nav class="prev-next" aria-label="上下篇导航">
+				<nav class="prev-next" aria-label="上下篇導覽">
 					{prevEntry ? (
 						<a href={`/wiki/${prevEntry.id}`} class="pn-card">
 							<span class="pn-dir">← 上一篇</span>
@@ -104,10 +104,10 @@ const githubEditUrl = `https://github.com/SateChan/teochew-wiki/blob/main/src/co
 			</div>
 		</article>
 
-		<aside class="toc" aria-label="本页目录">
+		<aside class="toc" aria-label="本頁目錄">
 			{tocHeadings.length > 0 && (
 				<div class="toc-inner">
-					<div class="toc-title">本页目录</div>
+					<div class="toc-title">本頁目錄</div>
 					<ul>
 						{tocHeadings.map((h) => (
 							<li class={h.depth === 3 ? 'toc-sub' : undefined}>

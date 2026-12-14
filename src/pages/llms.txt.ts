@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { CATEGORIES, CATEGORY_LIST } from '../lib/categories';
+import { CATEGORY_LIST } from '../lib/categories';
 
 export async function GET() {
 	const entries = await getCollection('wiki');
@@ -8,13 +8,13 @@ export async function GET() {
 	const lines: string[] = [
 		'# Teochew.wiki',
 		'',
-		'> 面向人类与 AI 的潮汕文化、潮州话、饮食与历史开源知识库（CC BY-SA 4.0）。',
+		'> 面向人類與 AI 的潮汕文化、潮州話、飲食與歷史開源知識庫（CC BY-SA 4.0）。',
 		'',
 		'- Website: https://teochew.wiki',
 		'- GitHub: https://github.com/SateChan/teochew-wiki',
 		'- Contact: contact@teochew.wiki',
 		'',
-		'## 板块与词条索引',
+		'## 板塊與詞條索引',
 		'',
 	];
 
