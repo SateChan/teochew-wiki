@@ -8,8 +8,8 @@
 	--border: #e6dfd5;
 	--accent: #9a3412;
 	--accent-soft: rgba(154, 52, 18, 0.08);
-	--font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-	--font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+	--font-sans: "Iansui", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+	--font-serif: "Iansui", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
 	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 	--radius: 12px;
 	--max-w: 1180px;
