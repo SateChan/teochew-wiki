@@ -66,7 +66,6 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 					<a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>頭箬</a>
 					<a href="/wiki" aria-current={currentPath.startsWith('/wiki') ? 'page' : undefined}>Wiki</a>
 					<a href="/about" aria-current={currentPath === '/about' ? 'page' : undefined}>關於共建</a>
-					<a href="/llms.txt" class="nav-hide-mobile">llms.txt</a>
 					<button
 						type="button"
 						class="theme-btn"
@@ -105,24 +104,23 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 						<ul class="footer-col-list">
 							<li><a href="/">頭箬</a></li>
 							<li><a href="/wiki">全部詞條</a></li>
-							<li><a href="/wiki#language">潮州話與方言</a></li>
-							<li><a href="/wiki#food">飲食與工夫茶</a></li>
+							<li><a href="/about">關於與共建</a></li>
 						</ul>
 					</div>
 
 					<div>
 						<h3 class="footer-col-title">文化專題</h3>
 						<ul class="footer-col-list">
+							<li><a href="/wiki#language">潮州話與方言</a></li>
+							<li><a href="/wiki#food">飲食與工夫茶</a></li>
 							<li><a href="/wiki#history">歷史與海絲</a></li>
 							<li><a href="/wiki#culture">民俗與非遺</a></li>
-							<li><a href="/llms.txt">llms.txt</a></li>
 						</ul>
 					</div>
 
 					<div>
 						<h3 class="footer-col-title">參與</h3>
 						<ul class="footer-col-list">
-							<li><a href="/about">關於與共建</a></li>
 							<li><a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer">GitHub</a></li>
 							<li><a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a></li>
 						</ul>
@@ -141,6 +139,8 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 						<a href="/legal">版權與隱私</a>
 						<span aria-hidden="true">|</span>
 						<a href="/sitemap.xml">網站地圖</a>
+						<span aria-hidden="true">|</span>
+						<a href="/llms.txt">llms.txt</a>
 					</div>
 				</div>
 			</div>
