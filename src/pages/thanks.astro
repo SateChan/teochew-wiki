@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="感謝" description="致謝 Teochew.wiki 所採用的開源字體與社區資源。">
+<BaseLayout title="感謝" description="致謝 Teochew.wiki 所採用的開源字體、工具與社區資源。">
 	<div class="container thanks-wrap">
 		<header class="thanks-head">
 			<div class="eyebrow">ACKNOWLEDGEMENTS</div>
@@ -63,6 +63,72 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				</article>
 			</div>
 		</section>
+
+		<section id="tools" class="thanks-section">
+			<h2 class="thanks-section-title">工具</h2>
+
+			<div class="thanks-grid">
+				<article class="thanks-card">
+					<div class="thanks-card-head">
+						<div>
+							<h3>Google Antigravity &amp; Gemini</h3>
+							<span class="thanks-tag">AI 協作與開發</span>
+						</div>
+						<a
+							href="https://antigravity.google"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="thanks-link"
+						>
+							官網 →
+						</a>
+					</div>
+					<p class="thanks-desc">
+						協助本站的頁面設計、代碼調整與日常維護。
+					</p>
+				</article>
+
+				<article class="thanks-card">
+					<div class="thanks-card-head">
+						<div>
+							<h3>Astro</h3>
+							<span class="thanks-tag">網站構建框架</span>
+						</div>
+						<a
+							href="https://astro.build"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="thanks-link"
+						>
+							官網 →
+						</a>
+					</div>
+					<p class="thanks-desc">
+						輕量、高效的靜態網站框架，負責本站的頁面構建與內容組織。
+					</p>
+				</article>
+
+				<article class="thanks-card">
+					<div class="thanks-card-head">
+						<div>
+							<h3>Cloudflare Pages</h3>
+							<span class="thanks-tag">網站託管與分發</span>
+						</div>
+						<a
+							href="https://pages.cloudflare.com"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="thanks-link"
+						>
+							官網 →
+						</a>
+					</div>
+					<p class="thanks-desc">
+						提供全球靜態託管與自動部署服務，搭配 GitHub 維護站點內容。
+					</p>
+				</article>
+			</div>
+		</section>
 	</div>
 </BaseLayout>
 
@@ -92,6 +158,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	.thanks-section {
 		scroll-margin-top: 92px;
+	}
+
+	.thanks-section + .thanks-section {
+		margin-top: 44px;
 	}
 
 	.thanks-section-title {
