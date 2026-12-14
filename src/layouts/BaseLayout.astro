@@ -14,7 +14,7 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const pageTitle = title === 'Teochew.wiki' ? 'Teochew.wiki — 潮汕文化與方言知識庫' : `${title} | Teochew.wiki`;
+const pageTitle = title === 'Teochew.wiki' ? 'Teochew.wiki' : `${title} | Teochew.wiki`;
 const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').toString();
 ---
 
@@ -84,7 +84,7 @@ const canonicalUrl = new URL(currentPath, Astro.site ?? 'https://teochew.wiki').
 		<footer class="site-footer">
 			<div class="container footer-inner">
 				<div>
-					<strong>Teochew.wiki</strong> · 策展型潮汕文化與方言知識庫（CC BY-SA 4.0）
+					<strong>Teochew.wiki</strong> · CC BY-SA 4.0
 				</div>
 				<div class="footer-links">
 					<a href="/wiki">全部詞條</a>
