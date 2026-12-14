@@ -16,10 +16,14 @@ const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
 				<p class="index-subtitle">共收錄 {allEntries.length} 篇策展詞條，全部以開源 Markdown 維護。</p>
 			</div>
 			<div class="search-wrap">
+				<svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="11" cy="11" r="8"></circle>
+					<path d="m21 21-4.3-4.3"></path>
+				</svg>
 				<input
 					type="search"
 					id="wiki-search"
-					placeholder="搜索詞條標題、關鍵詞或標籤…"
+					placeholder="搜索詞條或關鍵詞…"
 					aria-label="搜索詞條"
 				/>
 			</div>
@@ -109,19 +113,46 @@ const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
 		margin: 0;
 	}
 
+	.search-wrap {
+		position: relative;
+		width: min(280px, 100%);
+	}
+
+	.search-icon {
+		position: absolute;
+		left: 14px;
+		top: 50%;
+		transform: translateY(-50%);
+		color: var(--text-faint);
+		pointer-events: none;
+	}
+
 	.search-wrap input {
-		width: min(320px, 100%);
-		padding: 11px 16px;
+		width: 100%;
+		padding: 10px 16px 10px 40px;
 		border-radius: 999px;
 		border: 1px solid var(--border);
 		background: var(--bg-elevated);
 		color: var(--text);
-		font-size: 0.94rem;
+		font-family: inherit;
+		font-size: 0.92rem;
 		outline: none;
+		transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.search-wrap input::placeholder {
+		color: var(--text-faint);
 	}
 
 	.search-wrap input:focus {
 		border-color: var(--accent);
+		box-shadow: 0 0 0 3px var(--accent-soft);
+	}
+
+	@media (max-width: 640px) {
+		.search-wrap {
+			width: 100%;
+		}
 	}
 
 	.category-sections {
