@@ -10,7 +10,7 @@ tags:
   - 鳳凰單叢
   - 飲食文化
 appleMapGuide:
-  title: 潮汕地圖指南
+  title: 地圖指南
   url: https://maps.apple.com/guides?user=Cgbmva7lt54SDQiXxAMQ876bqbuI%2FgESDQiXxAMQvsGY87uz%2FgESDQiXxAMQmI6cqbuI%2FgE%3D
 ---
 
