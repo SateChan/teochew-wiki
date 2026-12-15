@@ -56,7 +56,7 @@ const websiteSchema = {
 
 			<div class="pillars-grid">
 				{CATEGORY_LIST.map((cat) => (
-					<a href={`/wiki/#${cat.key}`} class="pillar-card">
+					<a href={`/wiki/${cat.key}/`} class="pillar-card">
 						<div class="pillar-top">
 							<span class="pillar-en" style={`color: ${cat.accent}`}>{cat.enName}</span>
 							<span class="pillar-count">{counts.get(cat.key) ?? 0} 篇</span>
