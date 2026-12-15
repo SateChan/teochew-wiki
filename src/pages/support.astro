@@ -112,11 +112,9 @@ const dishes = [
 				>
 					<div class="dish-icon" set:html={dish.svg} />
 					<div class="dish-top">
-						<span class="dish-title">一{dish.unit}{dish.name}</span>
+						<span class="dish-title">{dish.unit}{dish.name}</span>
 						<span class="dish-price">¥{dish.price}</span>
 					</div>
-					<p class="dish-note">{dish.note}</p>
-					<span class="dish-cta">請食這{dish.unit} →</span>
 				</button>
 			))}
 		</div>
@@ -152,7 +150,7 @@ const dishes = [
 			card.addEventListener('click', () => {
 				const name = card.getAttribute('data-dish-name') || '';
 				const price = card.getAttribute('data-dish-price') || '';
-				panelTitle.textContent = `請食一${name} · ¥${price}`;
+				panelTitle.textContent = `請食${name} · ¥${price}`;
 				panel.hidden = false;
 				panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 			});
