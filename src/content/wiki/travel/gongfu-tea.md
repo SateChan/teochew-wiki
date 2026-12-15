@@ -9,6 +9,9 @@ tags:
   - 工夫茶
   - 鳳凰單叢
   - 飲食文化
+appleMapGuide:
+  title: 潮汕地圖指南
+  url: https://maps.apple.com/guides?user=Cgbmva7lt54SDQiXxAMQ876bqbuI%2FgESDQiXxAMQvsGY87uz%2FgESDQiXxAMQmI6cqbuI%2FgE%3D
 ---
 
 在潮汕，「工夫茶」指的不是某一款茶，而是一種**極度講究火候、器皿與節奏的沖泡方式**。無論是街邊修車鋪，還是老宅天井裏，只要有一張小茶盤、一把紅泥爐，隨時都能坐下「食茶」。
