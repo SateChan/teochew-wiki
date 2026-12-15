@@ -149,9 +149,12 @@ const dishes = [
 				<button type="button" class="pay-tab" role="tab" aria-selected="false" data-pay="alipay">
 					支付寶
 				</button>
+				<button type="button" class="pay-tab" role="tab" aria-selected="false" data-pay="kofi">
+					海外 Ko-fi
+				</button>
 			</div>
 
-			<div class="pay-qr-box">
+			<div class="pay-qr-box" id="pay-qr-box">
 				<img
 					id="pay-qr-img"
 					src="/qr/wechat.svg"
@@ -162,9 +165,21 @@ const dishes = [
 				/>
 			</div>
 
-			<div class="pay-meta">
+			<div class="pay-kofi-box" id="pay-kofi-box" hidden>
+				<p class="pay-kofi-desc">支持 PayPal、Visa / Mastercard 與海外銀行卡</p>
+				<a
+					class="pay-kofi-btn"
+					href="https://ko-fi.com/lauuipin"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					前往 Ko-fi 請食 →
+				</a>
+			</div>
+
+			<div class="pay-meta" id="pay-meta">
 				<span id="pay-payee">微信支付 · ゐ (**彬)</span>
-				<span aria-hidden="true">·</span>
+				<span aria-hidden="true" id="pay-meta-sep">·</span>
 				<button type="button" class="pay-save-link" id="pay-save">保存圖片</button>
 			</div>
 			<p class="pay-note" id="pay-note">掃一掃隨緣即可，金額不拘，多謝相輔。</p>
@@ -184,11 +199,14 @@ const dishes = [
 	document.addEventListener('astro:page-load', () => {
 		const tabs = Array.from(document.querySelectorAll('.pay-tab'));
 		const dishes = Array.from(document.querySelectorAll('.dish-card'));
+		const qrBox = document.getElementById('pay-qr-box');
+		const kofiBox = document.getElementById('pay-kofi-box');
 		const img = document.getElementById('pay-qr-img');
 		const payee = document.getElementById('pay-payee');
+		const metaSep = document.getElementById('pay-meta-sep');
 		const note = document.getElementById('pay-note');
 		const saveBtn = document.getElementById('pay-save');
-		if (!tabs.length || !img || !payee || !saveBtn || !note) return;
+		if (!tabs.length || !qrBox || !kofiBox || !img || !payee || !metaSep || !saveBtn || !note) return;
 
 		const DEFAULT_NOTE = '掃一掃隨緣即可，金額不拘，多謝相輔。';
 		const PAY = {
@@ -239,13 +257,25 @@ const dishes = [
 			btn.dataset.bound = '1';
 			btn.addEventListener('click', () => {
 				const key = btn.getAttribute('data-pay');
-				if (!key || !PAY[key]) return;
+				if (!key || (key !== 'kofi' && !PAY[key])) return;
 				current = key;
 				tabs.forEach((b) => {
 					const active = b === btn;
 					b.classList.toggle('is-active', active);
 					b.setAttribute('aria-selected', active ? 'true' : 'false');
 				});
+				if (key === 'kofi') {
+					qrBox.hidden = true;
+					kofiBox.hidden = false;
+					payee.textContent = 'ko-fi.com/lauuipin';
+					metaSep.hidden = true;
+					saveBtn.hidden = true;
+					return;
+				}
+				qrBox.hidden = false;
+				kofiBox.hidden = true;
+				metaSep.hidden = false;
+				saveBtn.hidden = false;
 				img.src = PAY[key].src;
 				img.alt = PAY[key].alt;
 				payee.textContent = PAY[key].label;
@@ -455,6 +485,47 @@ const dishes = [
 		width: 180px;
 		height: 180px;
 		border-radius: 6px;
+	}
+
+	.pay-kofi-box {
+		width: 100%;
+		padding: 28px 12px 24px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+	}
+
+	.pay-kofi-box[hidden],
+	.pay-qr-box[hidden],
+	[hidden] {
+		display: none !important;
+	}
+
+	.pay-kofi-desc {
+		margin: 0;
+		font-size: 0.88rem;
+		line-height: 1.6;
+		color: var(--text-muted);
+	}
+
+	.pay-kofi-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 10px 22px;
+		border-radius: 999px;
+		background: var(--accent);
+		color: #ffffff;
+		font-size: 0.9rem;
+		font-weight: 500;
+		text-decoration: none;
+		transition: opacity 0.16s ease, transform 0.16s ease;
+	}
+
+	.pay-kofi-btn:hover {
+		opacity: 0.9;
+		transform: translateY(-1px);
 	}
 
 	.pay-meta {
