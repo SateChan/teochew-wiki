@@ -90,46 +90,53 @@ const jsonLd = {
 			</div>
 		</section>
 
-		<section class="ime-showcase" aria-label="實時打字效果預覽" data-reveal>
-			<div class="ime-showcase-grid">
-				<div class="rime-mock">
-					<div class="rime-mock-label">動態選調預覽</div>
-					<div class="rime-window">
-						<div class="rime-preedit">kut <span class="rime-tone-hint">〔r:kut i:kùt〕</span></div>
-						<div class="rime-cands">
-							<div class="rime-cand active"><span class="num">1.</span><span class="txt">骨</span><span class="cmt">kut</span></div>
-							<div class="rime-cand"><span class="num">2.</span><span class="txt">滑</span><span class="cmt">kùt</span></div>
-							<div class="rime-cand"><span class="num">3.</span><span class="txt">掘</span><span class="cmt">kùt</span></div>
-						</div>
-					</div>
-					<p class="rime-caption">輸入 <code>kutv</code> 時自動隱藏 <code>v</code>，即時提示該音節有效聲調按鍵，按 <code>r</code>／<code>i</code> 精準鎖定聲調。</p>
+		<section class="ime-demo-card" id="ime-demo" aria-label="實時輸入演示動畫" data-reveal>
+			<div class="demo-header">
+				<div class="demo-tabs" role="tablist" aria-label="演示場景">
+					<button type="button" class="demo-tab is-active" role="tab" aria-selected="true" data-scene="0">無調連拼</button>
+					<button type="button" class="demo-tab" role="tab" aria-selected="false" data-scene="1">動態選調</button>
+					<button type="button" class="demo-tab" role="tab" aria-selected="false" data-scene="2">文白正音</button>
+					<button type="button" class="demo-tab" role="tab" aria-selected="false" data-scene="3">普通話反查</button>
+					<button type="button" class="demo-tab" role="tab" aria-selected="false" data-scene="4">中英混輸</button>
+				</div>
+				<div class="demo-controls">
+					<button type="button" class="demo-ctrl-btn" id="demo-toggle" aria-label="暫停或繼續演示" title="暫停 / 繼續">暫停</button>
+					<button type="button" class="demo-ctrl-btn" id="demo-replay" aria-label="重播當前場景" title="重播當前場景">重播</button>
+				</div>
+			</div>
+
+			<div class="demo-stage">
+				<div class="demo-editor" aria-live="off">
+					<span class="demo-prefix" id="demo-prefix"></span><span class="demo-committed" id="demo-committed"></span><span class="demo-composing" id="demo-composing">taⁿ ue</span><span class="demo-caret" aria-hidden="true"></span>
 				</div>
 
-				<div class="rime-mock">
-					<div class="rime-mock-label">文白異讀正音</div>
-					<div class="rime-window">
-						<div class="rime-preedit">siang pat</div>
-						<div class="rime-cands">
-							<div class="rime-cand active"><span class="num">1.</span><span class="txt">相別</span><span class="cmt">→ sio pàt</span></div>
-							<div class="rime-cand"><span class="num">2.</span><span class="txt">上別</span><span class="cmt">siǎng pàt</span></div>
-							<div class="rime-cand"><span class="num">3.</span><span class="txt">上</span><span class="cmt">siǎng</span></div>
-						</div>
+				<div class="rime-popup is-open" id="demo-popup" aria-hidden="true">
+					<div class="rime-preedit" id="demo-preedit">taⁿ ue</div>
+					<div class="rime-cands" id="demo-cands">
+						<div class="rime-cand active"><span class="num">1.</span><span class="txt">呾話</span><span class="cmt">tàⁿ uē</span></div>
+						<div class="rime-cand"><span class="num">2.</span><span class="txt">凍餒</span><span class="cmt">tàn nué</span></div>
+						<div class="rime-cand"><span class="num">3.</span><span class="txt">淡話</span><span class="cmt">tǎⁿ uē</span></div>
+						<div class="rime-cand"><span class="num">4.</span><span class="txt">賺有</span><span class="cmt">tāⁿ ǔ</span></div>
 					</div>
-					<p class="rime-caption">誤按文讀打出 <code>siang pat</code> 仍照常出詞，並於右側輕量提示道地潮語拼法 <code>→ sio pàt</code>。</p>
 				</div>
+			</div>
 
-				<div class="rime-mock">
-					<div class="rime-mock-label">普通話帶調反查</div>
-					<div class="rime-window">
-						<div class="rime-preedit">hé</div>
-						<div class="rime-cands">
-							<div class="rime-cand active"><span class="num">1.</span><span class="txt">和</span><span class="cmt">普 hé ｜ 潮 hô huâ</span></div>
-							<div class="rime-cand"><span class="num">2.</span><span class="txt">何</span><span class="cmt">普 hé ｜ 潮 hô</span></div>
-							<div class="rime-cand"><span class="num">3.</span><span class="txt">河</span><span class="cmt">普 hé ｜ 潮 hô</span></div>
-						</div>
+			<div class="demo-footer">
+				<div class="demo-keys-row">
+					<span class="demo-keys-label">按鍵順序</span>
+					<div class="demo-keys" id="demo-keys">
+						<kbd class="demo-key">t</kbd>
+						<kbd class="demo-key">a</kbd>
+						<kbd class="demo-key">n</kbd>
+						<kbd class="demo-key">n</kbd>
+						<kbd class="demo-key">u</kbd>
+						<kbd class="demo-key">e</kbd>
+						<kbd class="demo-key is-wide">Space</kbd>
 					</div>
-					<p class="rime-caption">按反引號 <code>`</code> 鍵輸入 <code>`hevw</code>（普通話二聲），右側同步對照顯示普通話與饒平潮語讀音。</p>
 				</div>
+				<p class="demo-caption" id="demo-caption">
+					無調直接連拼，<code>nn</code> 自動轉為鼻化上標 <code>ⁿ</code>，按 <code>Space</code> 上屏詞組。
+				</p>
 			</div>
 		</section>
 
@@ -286,6 +293,287 @@ const jsonLd = {
 			</p>
 		</div>
 	</div>
+
+	<script is:inline>
+		(() => {
+			const SCENES = [
+				{
+					prefix: '',
+					keys: ['t', 'a', 'n', 'n', 'u', 'e', 'Space'],
+					caption: '無調直接連拼，<code>nn</code> 自動轉為鼻化上標 <code>ⁿ</code>，按 <code>Space</code> 上屏詞組。',
+					peakStep: 5,
+					steps: [
+						{ delay: 260, preedit: 't', cands: [['的', 'tèk'], ['在', 'tǒ'], ['就', 'tsiǔ'], ['他', 'tha']] },
+						{ delay: 260, preedit: 'ta', cands: [['打', 'tá'], ['搭', 'tah'], ['踏', 'tàh'], ['禾', 'tâ']] },
+						{ delay: 260, preedit: 'tan', cands: [['中', 'tan'], ['但', 'tǎn'], ['tan', ''], ['陳', 'tân']] },
+						{ delay: 420, preedit: 'taⁿ', cands: [['呾', 'tàⁿ'], ['賺', 'tāⁿ'], ['淡', 'tǎⁿ'], ['膽', 'táⁿ']] },
+						{ delay: 280, preedit: 'taⁿ u', cands: [['賺有', 'tāⁿ ǔ'], ['呾', 'tàⁿ'], ['賺', 'tāⁿ'], ['淡', 'tǎⁿ']] },
+						{ delay: 820, preedit: 'taⁿ ue', cands: [['呾話', 'tàⁿ uē'], ['凍餒', 'tàn nué'], ['淡話', 'tǎⁿ uē'], ['賺有', 'tāⁿ ǔ']] },
+						{ delay: 1850, commit: '呾話' },
+					],
+				},
+				{
+					prefix: '',
+					keys: ['k', 'u', 't', 'v', 'i', 'Enter'],
+					caption: '音節後按 <code>v</code> 隱藏字母並即時預覽可用聲調，再按 <code>i</code> 鎖定陽入；按 <code>Space</code> 出漢字、按 <code>Enter</code> 直出帶調羅馬字。',
+					peakStep: 3,
+					steps: [
+						{ delay: 260, preedit: 'k', cands: [['去', 'khùr'], ['個', 'kâi'], ['看', 'khang'], ['給', 'kip']] },
+						{ delay: 260, preedit: 'ku', cands: [['舊', 'kū'], ['久', 'kú'], ['故', 'kù'], ['句', 'kù']] },
+						{ delay: 320, preedit: 'kut', cands: [['骨', 'kut'], ['滑', 'kùt'], ['掘', 'kùt'], ['倔', 'kùt']] },
+						{ delay: 1050, preedit: 'kut', hint: '〔r:kut i:kùt〕', cands: [['骨', 'kut'], ['滑', 'kùt'], ['掘', 'kùt'], ['倔', 'kùt']] },
+						{ delay: 850, preedit: 'kùt', cands: [['滑', 'kùt'], ['掘', 'kùt'], ['倔', 'kùt'], ['猾', 'kùt']] },
+						{ delay: 1850, commit: 'kùt' },
+					],
+				},
+				{
+					prefix: '',
+					keys: ['s', 'i', 'a', 'n', 'g', 'p', 'a', 't', 'Space'],
+					caption: '誤按文讀輸入 <code>siang pat</code> 仍能照常出詞，右側輕量提示道地潮語拼法 <code>→ sio pàt</code>，邊打邊正音。',
+					peakStep: 7,
+					steps: [
+						{ delay: 210, preedit: 's', cands: [['是', 'sǐ'], ['說', 'sueh'], ['上', 'siǎng'], ['想', 'siǒⁿ']] },
+						{ delay: 210, preedit: 'si', cands: [['是', 'sǐ'], ['時', 'sî'], ['死', 'sí'], ['四', 'sì']] },
+						{ delay: 210, preedit: 'sia', cands: [['寫', 'siá'], ['謝', 'sià'], ['石', 'siàh'], ['社', 'siǎ']] },
+						{ delay: 210, preedit: 'sian', cands: [['單', 'siân'], ['善', 'siǎn'], ['洗', 'sián'], ['扇', 'siàn']] },
+						{ delay: 240, preedit: 'siang', cands: [['上', 'siǎng'], ['想', 'siáng'], ['像', 'siǎng'], ['相', 'siàng']] },
+						{ delay: 280, preedit: 'siang p', cands: [['相比', 'siang pí'], ['商品', 'siang phín'], ['上班', 'siǎng pan'], ['相反', '→ siang huán']] },
+						{ delay: 240, preedit: 'siang pa', cands: [['想把', 'siáng pá'], ['上吧', 'siǎng pā'], ['上', 'siǎng'], ['想', 'siáng']] },
+						{ delay: 1150, preedit: 'siang pat', cands: [['相別', '→ sio pàt', true], ['上別', 'siǎng pàt'], ['上', 'siǎng'], ['想', 'siáng']] },
+						{ delay: 1850, commit: '相別' },
+					],
+				},
+				{
+					prefix: '',
+					keys: ['`', 'h', 'e', 'v', 'w', '4'],
+					caption: '按反引號 <code>`</code> 進入普通話反查，同樣支援 <code>v</code> 動態選調，並列顯示「普 … ｜ 潮 …」雙語標音。',
+					peakStep: 4,
+					steps: [
+						{ delay: 320, preedit: '`', hint: '〔普反查〕', cands: [['`', ''], ['·', ''], ['｀', '']] },
+						{ delay: 260, preedit: 'h', cands: [['和', '普 hé ｜ 潮 hô huâ'], ['好', '普 hǎo ｜ 潮 hàu hó'], ['還', '普 hái ｜ 潮 hâⁿ'], ['會', '普 huì ｜ 潮 huě']] },
+						{ delay: 300, preedit: 'he', cands: [['和', '普 hé ｜ 潮 hô huâ'], ['喝', '普 hē ｜ 潮 hat'], ['何', '普 hé ｜ 潮 hô'], ['河', '普 hé ｜ 潮 hô']] },
+						{ delay: 900, preedit: 'he', hint: '〔q:hē w:hé r:hè〕', cands: [['和', '普 hé ｜ 潮 hô huâ'], ['喝', '普 hē ｜ 潮 hat'], ['何', '普 hé ｜ 潮 hô'], ['河', '普 hé ｜ 潮 hô']] },
+						{ delay: 980, preedit: 'hé', activeIdx: 3, cands: [['和', '普 hé ｜ 潮 hô huâ'], ['何', '普 hé ｜ 潮 hô'], ['合', '普 hé ｜ 潮 hàh kap'], ['河', '普 hé ｜ 潮 hô']] },
+						{ delay: 1850, commit: '河' },
+					],
+				},
+				{
+					prefix: '呾潮語 ',
+					keys: ['o', 'k', '?'],
+					caption: '中文模式下無須切換即可直接打英文；<code>ok</code> 置頂首位，接標點自動上屏不誤出同音漢字。',
+					peakStep: 1,
+					steps: [
+						{ delay: 300, preedit: 'o', cands: [['啊', 'o'], ['哦', 'ō'], ['阿', 'o'], ['奧', 'ò']] },
+						{ delay: 950, preedit: 'ok', cands: [['ok', ''], ['OK', ''], ['喔', 'ok'], ['屋', 'ok']] },
+						{ delay: 1900, commit: 'ok？' },
+					],
+				},
+			];
+
+			const initImeDemo = () => {
+				if (typeof window.__imeDemoCleanup === 'function') {
+					window.__imeDemoCleanup();
+					window.__imeDemoCleanup = null;
+				}
+
+				const root = document.getElementById('ime-demo');
+				if (!root) return;
+
+				const tabs = Array.from(root.querySelectorAll('.demo-tab'));
+				const toggleBtn = document.getElementById('demo-toggle');
+				const replayBtn = document.getElementById('demo-replay');
+				const prefixEl = document.getElementById('demo-prefix');
+				const committedEl = document.getElementById('demo-committed');
+				const composingEl = document.getElementById('demo-composing');
+				const popupEl = document.getElementById('demo-popup');
+				const preeditEl = document.getElementById('demo-preedit');
+				const candsEl = document.getElementById('demo-cands');
+				const keysEl = document.getElementById('demo-keys');
+				const captionEl = document.getElementById('demo-caption');
+
+				const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+				let sceneIdx = 0;
+				let stepIdx = -1;
+				let paused = reducedMotion;
+				let timer = null;
+
+				const clearTimer = () => {
+					if (timer !== null) {
+						window.clearTimeout(timer);
+						timer = null;
+					}
+				};
+
+				const escapeHtml = (str) =>
+					str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+				const renderKeys = (scene, activeKeyIdx) => {
+					keysEl.innerHTML = scene.keys
+						.map((k, idx) => {
+							const cls = ['demo-key'];
+							if (k.length > 1) cls.push('is-wide');
+							if (idx < activeKeyIdx) cls.push('is-done');
+							else if (idx === activeKeyIdx) cls.push('is-pressed');
+							return `<kbd class="${cls.join(' ')}">${escapeHtml(k)}</kbd>`;
+						})
+						.join('');
+				};
+
+				const renderStep = (scene, idx) => {
+					prefixEl.textContent = scene.prefix;
+					captionEl.innerHTML = scene.caption;
+					renderKeys(scene, idx);
+
+					if (idx < 0) {
+						committedEl.textContent = '';
+						committedEl.classList.remove('just-committed');
+						composingEl.textContent = '';
+						popupEl.classList.remove('is-open');
+						return;
+					}
+
+					const step = scene.steps[idx];
+					if (step.commit) {
+						composingEl.textContent = '';
+						committedEl.textContent = step.commit;
+						committedEl.classList.remove('just-committed');
+						void committedEl.offsetWidth;
+						committedEl.classList.add('just-committed');
+						popupEl.classList.remove('is-open');
+						return;
+					}
+
+					committedEl.textContent = '';
+					committedEl.classList.remove('just-committed');
+					composingEl.textContent = step.preedit;
+					preeditEl.innerHTML = step.hint
+						? `${escapeHtml(step.preedit)} <span class="rime-tone-hint">${escapeHtml(step.hint)}</span>`
+						: escapeHtml(step.preedit);
+
+					const activeCand = typeof step.activeIdx === 'number' ? step.activeIdx : 0;
+					candsEl.innerHTML = step.cands
+						.map((c, i) => {
+							const isAct = i === activeCand;
+							const cmtCls = c[2] ? 'cmt is-orthoepy' : 'cmt';
+							return `<div class="rime-cand${isAct ? ' active' : ''}"><span class="num">${i + 1}.</span><span class="txt">${escapeHtml(c[0])}</span><span class="${cmtCls}">${escapeHtml(c[1])}</span></div>`;
+						})
+						.join('');
+					popupEl.classList.add('is-open');
+				};
+
+				const updateTabs = () => {
+					tabs.forEach((btn, i) => {
+						const active = i === sceneIdx;
+						btn.classList.toggle('is-active', active);
+						btn.setAttribute('aria-selected', active ? 'true' : 'false');
+					});
+				};
+
+				const updateToggleLabel = () => {
+					if (toggleBtn) toggleBtn.textContent = paused ? '播放' : '暫停';
+				};
+
+				const scheduleNext = () => {
+					clearTimer();
+					if (paused) return;
+					const scene = SCENES[sceneIdx];
+					const wait = stepIdx < 0 ? 420 : scene.steps[stepIdx].delay;
+					timer = window.setTimeout(() => {
+						stepIdx += 1;
+						if (stepIdx >= scene.steps.length) {
+							sceneIdx = (sceneIdx + 1) % SCENES.length;
+							stepIdx = -1;
+							updateTabs();
+							renderStep(SCENES[sceneIdx], -1);
+							scheduleNext();
+							return;
+						}
+						renderStep(scene, stepIdx);
+						scheduleNext();
+					}, wait);
+				};
+
+				const selectScene = (nextIdx, forcePlay) => {
+					clearTimer();
+					sceneIdx = nextIdx;
+					updateTabs();
+					if (reducedMotion && !forcePlay) {
+						stepIdx = SCENES[sceneIdx].peakStep;
+						renderStep(SCENES[sceneIdx], stepIdx);
+						return;
+					}
+					if (forcePlay) {
+						paused = false;
+						updateToggleLabel();
+					}
+					stepIdx = -1;
+					renderStep(SCENES[sceneIdx], -1);
+					if (!paused) scheduleNext();
+				};
+
+				const handlers = [];
+				tabs.forEach((btn, i) => {
+					const fn = () => selectScene(i, true);
+					btn.addEventListener('click', fn);
+					handlers.push([btn, 'click', fn]);
+				});
+
+				if (toggleBtn) {
+					const fn = () => {
+						paused = !paused;
+						updateToggleLabel();
+						if (paused) clearTimer();
+						else {
+							if (stepIdx >= SCENES[sceneIdx].steps.length - 1) {
+								stepIdx = -1;
+								renderStep(SCENES[sceneIdx], -1);
+							}
+							scheduleNext();
+						}
+					};
+					toggleBtn.addEventListener('click', fn);
+					handlers.push([toggleBtn, 'click', fn]);
+				}
+
+				if (replayBtn) {
+					const fn = () => selectScene(sceneIdx, true);
+					replayBtn.addEventListener('click', fn);
+					handlers.push([replayBtn, 'click', fn]);
+				}
+
+				const onVis = () => {
+					if (document.hidden) clearTimer();
+					else if (!paused) scheduleNext();
+				};
+				document.addEventListener('visibilitychange', onVis);
+
+				updateTabs();
+				updateToggleLabel();
+				if (reducedMotion) {
+					stepIdx = SCENES[0].peakStep;
+					renderStep(SCENES[0], stepIdx);
+				} else {
+					stepIdx = -1;
+					renderStep(SCENES[0], -1);
+					scheduleNext();
+				}
+
+				window.__imeDemoCleanup = () => {
+					clearTimer();
+					document.removeEventListener('visibilitychange', onVis);
+					handlers.forEach(([el, ev, fn]) => el.removeEventListener(ev, fn));
+				};
+			};
+
+			document.addEventListener('astro:before-swap', () => {
+				if (typeof window.__imeDemoCleanup === 'function') {
+					window.__imeDemoCleanup();
+					window.__imeDemoCleanup = null;
+				}
+			});
+			document.addEventListener('astro:page-load', initImeDemo);
+		})();
+	</script>
 </BaseLayout>
 
 <style>
@@ -396,47 +684,186 @@ const jsonLd = {
 		font-weight: 600;
 	}
 
-	/* Candidate Window Showcase */
-	.ime-showcase {
-		margin-bottom: 42px;
-	}
-
-	.ime-showcase-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 16px;
-	}
-
-	.rime-mock {
+	/* Live Typing Animation Demo */
+	.ime-demo-card {
 		background: var(--bg-elevated);
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
-		padding: 16px;
+		padding: 20px 24px 22px;
+		margin-bottom: 42px;
+	}
+
+	.demo-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding-bottom: 16px;
+		margin-bottom: 18px;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.demo-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.demo-tab {
+		appearance: none;
+		border: 1px solid var(--border);
+		background: var(--bg-subtle);
+		color: var(--text-muted);
+		font-family: var(--font-sans);
+		font-size: 0.84rem;
+		font-weight: 500;
+		padding: 6px 13px;
+		border-radius: 999px;
+		cursor: pointer;
+		transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+	}
+
+	.demo-tab:hover {
+		color: var(--text);
+		border-color: var(--text-faint);
+	}
+
+	.demo-tab.is-active {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #ffffff;
+	}
+
+	.demo-controls {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.demo-ctrl-btn {
+		appearance: none;
+		border: 1px solid var(--border);
+		background: transparent;
+		color: var(--text-muted);
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		padding: 5px 10px;
+		border-radius: 8px;
+		cursor: pointer;
+		transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.demo-ctrl-btn:hover {
+		color: var(--text);
+		border-color: var(--text-faint);
+		background: var(--bg-subtle);
+	}
+
+	.demo-stage {
+		position: relative;
+		min-height: 274px;
+		padding: 20px 22px 18px;
+		border-radius: 10px;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		align-items: flex-start;
+		gap: 14px;
 	}
 
-	.rime-mock-label {
-		font-size: 0.78rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
+	.demo-editor {
+		width: 100%;
+		min-height: 46px;
+		padding: 9px 14px;
+		border-radius: 8px;
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		font-size: 1.24rem;
+		line-height: 1.45;
+		color: var(--text);
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+	}
+
+	.demo-prefix {
+		white-space: pre;
+	}
+
+	.demo-committed {
+		border-radius: 4px;
+		padding: 0 2px;
+	}
+
+	.demo-committed.just-committed {
+		animation: imeCommitFlash 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes imeCommitFlash {
+		0% {
+			background: var(--accent-soft);
+			color: var(--accent);
+		}
+		100% {
+			background: transparent;
+			color: var(--text);
+		}
+	}
+
+	.demo-composing {
+		font-family: var(--font-mono);
+		font-size: 1.06rem;
 		color: var(--accent);
+		border-bottom: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+		padding-bottom: 1px;
 	}
 
-	.rime-window {
+	.demo-caret {
+		display: inline-block;
+		width: 2px;
+		height: 1.25em;
+		margin-left: 2px;
+		background: var(--accent);
+		border-radius: 1px;
+		animation: imeCaretBlink 1s steps(2, start) infinite;
+	}
+
+	@keyframes imeCaretBlink {
+		0%,
+		49% {
+			opacity: 1;
+		}
+		50%,
+		100% {
+			opacity: 0;
+		}
+	}
+
+	.rime-popup {
+		width: 100%;
+		max-width: 340px;
 		background: #1b1a18;
-		border: 1px solid #302d29;
+		border: 1px solid #33302c;
 		border-radius: 10px;
-		padding: 12px 13px;
-		font-family: var(--font-sans);
+		padding: 12px 14px;
 		color: #f0ece4;
-		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+		box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+		opacity: 0;
+		transform: translateY(-4px) scale(0.985);
+		pointer-events: none;
+		transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rime-popup.is-open {
+		opacity: 1;
+		transform: translateY(0) scale(1);
 	}
 
 	.rime-preedit {
 		font-family: var(--font-mono);
-		font-size: 0.86rem;
+		font-size: 0.9rem;
 		color: #8cc2f2;
 		padding-bottom: 8px;
 		margin-bottom: 8px;
@@ -446,9 +873,9 @@ const jsonLd = {
 		text-overflow: ellipsis;
 	}
 
-	.rime-tone-hint {
+	.ime-demo-card :global(.rime-tone-hint) {
 		color: #e6b87d;
-		font-size: 0.78rem;
+		font-size: 0.82rem;
 	}
 
 	.rime-cands {
@@ -457,66 +884,147 @@ const jsonLd = {
 		gap: 4px;
 	}
 
-	.rime-cand {
+	.ime-demo-card :global(.rime-cand) {
 		display: flex;
 		align-items: baseline;
-		gap: 6px;
-		padding: 3px 7px;
+		gap: 7px;
+		padding: 3.5px 8px;
 		border-radius: 6px;
-		font-size: 0.84rem;
+		font-size: 0.88rem;
 		line-height: 1.45;
 	}
 
-	.rime-cand.active {
+	.ime-demo-card :global(.rime-cand.active) {
 		background: rgba(255, 255, 255, 0.1);
 	}
 
-	.rime-cand .num {
+	.ime-demo-card :global(.rime-cand .num) {
 		font-family: var(--font-mono);
-		font-size: 0.76rem;
+		font-size: 0.78rem;
 		color: #a8a29e;
 		flex-shrink: 0;
 	}
 
-	.rime-cand .txt {
+	.ime-demo-card :global(.rime-cand .txt) {
 		color: #f5f2eb;
 		flex-shrink: 0;
 	}
 
-	.rime-cand.active .txt {
+	.ime-demo-card :global(.rime-cand.active .txt) {
 		color: #cde68d;
 		font-weight: 500;
 	}
 
-	.rime-cand .cmt {
+	.ime-demo-card :global(.rime-cand .cmt) {
 		margin-left: auto;
 		font-family: var(--font-mono);
-		font-size: 0.74rem;
+		font-size: 0.78rem;
 		color: #e97663;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 
-	.rime-cand.active .cmt {
+	.ime-demo-card :global(.rime-cand.active .cmt) {
 		color: #ded8cf;
 	}
 
-	.rime-caption {
+	.ime-demo-card :global(.rime-cand .cmt.is-orthoepy) {
+		color: #f2a666;
+		font-weight: 500;
+	}
+
+	.demo-footer {
+		margin-top: 16px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.demo-keys-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.demo-keys-label {
+		font-size: 0.78rem;
+		color: var(--text-faint);
+		letter-spacing: 0.03em;
+		flex-shrink: 0;
+	}
+
+	.demo-keys {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.ime-demo-card :global(.demo-key) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 28px;
+		height: 28px;
+		padding: 0 7px;
+		border-radius: 7px;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-weight: 500;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+		border-bottom-width: 2.5px;
+		color: var(--text-muted);
+		transition:
+			transform 0.1s ease,
+			background-color 0.14s ease,
+			color 0.14s ease,
+			border-color 0.14s ease;
+	}
+
+	.ime-demo-card :global(.demo-key.is-wide) {
+		padding: 0 11px;
+		font-size: 0.76rem;
+	}
+
+	.ime-demo-card :global(.demo-key.is-done) {
+		color: var(--text);
+		border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+	}
+
+	.ime-demo-card :global(.demo-key.is-pressed) {
+		background: var(--accent);
+		border-color: var(--accent);
+		border-bottom-width: 1px;
+		color: #ffffff;
+		transform: translateY(1.5px);
+	}
+
+	.demo-caption {
 		margin: 0;
-		font-size: 0.84rem;
+		font-size: 0.88rem;
 		line-height: 1.65;
 		color: var(--text-muted);
 	}
 
-	.rime-caption code {
+	.ime-demo-card :global(.demo-caption code) {
 		font-family: var(--font-mono);
-		font-size: 0.84em;
+		font-size: 0.85em;
 		padding: 1px 5px;
 		border-radius: 5px;
 		background: var(--bg-subtle);
 		border: 1px solid var(--border);
 		color: var(--text);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.demo-caret {
+			animation: none;
+		}
+		.demo-committed.just-committed {
+			animation: none;
+		}
 	}
 
 	/* Features */
@@ -581,15 +1089,19 @@ const jsonLd = {
 	}
 
 	@media (max-width: 820px) {
-		.ime-showcase-grid {
-			grid-template-columns: 1fr;
-		}
 		.ime-feature-grid {
 			grid-template-columns: 1fr;
 		}
 	}
 
 	@media (max-width: 560px) {
+		.ime-demo-card {
+			padding: 16px 16px 18px;
+		}
+		.demo-stage {
+			padding: 14px;
+			min-height: 266px;
+		}
 		.ime-platform-banner {
 			flex-direction: column;
 			gap: 8px;
