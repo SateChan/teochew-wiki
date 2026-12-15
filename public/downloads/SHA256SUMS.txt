@@ -1,0 +1,2 @@
+328d698bff94f75b37f0113398c48e90883f00c47b2ede93fdf0671ae0d7d510  jiaupheng-rime-setup.exe
+1f8f7f367424c842ec3e472cc9d911a381d63e4ed6e166c8ea7a03b0fbdf489d  jiaupheng-rime-bundle.zip
