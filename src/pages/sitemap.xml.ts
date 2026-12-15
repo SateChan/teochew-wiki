@@ -11,6 +11,7 @@ export async function GET() {
 		'/wiki/language/',
 		'/wiki/travel/',
 		'/about/',
+		'/ime/',
 		'/contribute/',
 		'/support/',
 		'/thanks/',
