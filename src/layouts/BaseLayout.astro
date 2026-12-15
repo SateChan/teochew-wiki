@@ -281,10 +281,18 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 					});
 				};
 
+				const initMapLinks = () => {
+					document.querySelectorAll('.prose a[href*="maps.apple.com"]').forEach((a) => {
+						a.setAttribute('target', '_blank');
+						a.setAttribute('rel', 'noopener noreferrer');
+					});
+				};
+
 				document.addEventListener('astro:page-load', () => {
 					initThemeToggle();
 					initScrollEffects();
 					decodeCfEmails();
+					initMapLinks();
 				});
 			})();
 		</script>

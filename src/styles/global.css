@@ -350,6 +350,36 @@ main {
 	text-underline-offset: 3px;
 }
 
+.prose a[href*='maps.apple.com'] {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 1px 9px 1px 7px;
+	margin: 0 2px;
+	border-radius: 999px;
+	background: var(--accent-soft);
+	border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+	font-size: 0.86em;
+	line-height: 1.55;
+	text-decoration: none;
+	vertical-align: baseline;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.prose a[href*='maps.apple.com']:hover {
+	border-color: var(--accent);
+}
+
+.prose a[href*='maps.apple.com']::before {
+	content: '';
+	width: 13px;
+	height: 13px;
+	flex-shrink: 0;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") no-repeat center / contain;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
 .prose table {
 	width: 100%;
 	border-collapse: collapse;
