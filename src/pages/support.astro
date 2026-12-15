@@ -1,16 +1,145 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const dishes = [
+	{
+		id: 'ta-mian',
+		price: 5,
+		unit: '碗',
+		name: '燋麵',
+		note: '干撈拌麵配蔥花與沙茶醬香',
+		svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M8 25h32c0 9-7.2 15-16 15S8 34 8 25Z" fill="currentColor" fill-opacity="0.08"/>
+			<path d="M8 25h32c0 9-7.2 15-16 15S8 34 8 25Z"/>
+			<path d="M17 40l-1.5 3h17L31 40"/>
+			<path d="M13 25c2-4.5 6.5-6.5 11-5.5 4.5-1 9 1 11 5.5"/>
+			<path d="M17 22.5c2.2-1.8 4.8-1.8 7 0s4.8 1.8 7 0" stroke-opacity="0.7"/>
+			<path d="M22 19L35 7M26 20L39 10"/>
+			<circle cx="19" cy="20" r="1" fill="currentColor" stroke="none"/>
+			<circle cx="24" cy="18.5" r="1" fill="currentColor" stroke="none"/>
+		</svg>`,
+	},
+	{
+		id: 'cheung-fun',
+		price: 7,
+		unit: '盤',
+		name: '腸粉',
+		note: '滑嫩米漿腸粉淋上鹹香滷汁',
+		svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<ellipse cx="24" cy="31" rx="19" ry="8.5" fill="currentColor" fill-opacity="0.07"/>
+			<ellipse cx="24" cy="31" rx="19" ry="8.5"/>
+			<rect x="11" y="22.5" width="11.5" height="7.5" rx="3.75" fill="currentColor" fill-opacity="0.12"/>
+			<rect x="11" y="22.5" width="11.5" height="7.5" rx="3.75"/>
+			<rect x="25.5" y="22.5" width="11.5" height="7.5" rx="3.75" fill="currentColor" fill-opacity="0.12"/>
+			<rect x="25.5" y="22.5" width="11.5" height="7.5" rx="3.75"/>
+			<path d="M14.5 26.2c1.6 1 3.4 1 5 0M29 26.2c1.6 1 3.4 1 5 0" stroke-opacity="0.65"/>
+			<path d="M19 16.5c-.6-2 .8-3.2.2-5M25 15c-.6-2 .8-3.2.2-5M31 16.5c-.6-2 .8-3.2.2-5" stroke-opacity="0.55"/>
+		</svg>`,
+	},
+	{
+		id: 'pork-kwayteow',
+		price: 10,
+		unit: '碗',
+		name: '豬肉粿條',
+		note: '清鮮大骨湯底配瘦肉與粿條',
+		svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M8 25h32c0 9-7.2 15-16 15S8 34 8 25Z" fill="currentColor" fill-opacity="0.08"/>
+			<path d="M8 25h32c0 9-7.2 15-16 15S8 34 8 25Z"/>
+			<path d="M17 40l-1.5 3h17L31 40"/>
+			<path d="M12.5 29.5c4.5 1.5 18.5 1.5 23 0" stroke-opacity="0.4"/>
+			<circle cx="18.5" cy="21" r="3" fill="currentColor" fill-opacity="0.14"/>
+			<circle cx="18.5" cy="21" r="3"/>
+			<ellipse cx="29.5" cy="21.5" rx="4.2" ry="2.6" fill="currentColor" fill-opacity="0.14"/>
+			<ellipse cx="29.5" cy="21.5" rx="4.2" ry="2.6"/>
+			<path d="M18 13.5c-.6-2 .8-3.2.2-5M24 12c-.6-2 .8-3.2.2-5M30 13.5c-.6-2 .8-3.2.2-5" stroke-opacity="0.55"/>
+		</svg>`,
+	},
+	{
+		id: 'wet-beef-kwayteow',
+		price: 15,
+		unit: '盤',
+		name: '濕炒牛肉',
+		note: '猛火鑊氣沙茶芥藍濕炒牛肉粿條',
+		svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<ellipse cx="24" cy="32" rx="19" ry="8" fill="currentColor" fill-opacity="0.07"/>
+			<ellipse cx="24" cy="32" rx="19" ry="8"/>
+			<path d="M12 28.5c2.2-5.5 7-8 12-7.2 5-.8 9.8 1.7 12 7.2" fill="currentColor" fill-opacity="0.11"/>
+			<path d="M12 28.5c2.2-5.5 7-8 12-7.2 5-.8 9.8 1.7 12 7.2"/>
+			<path d="M15.5 29.5c3-1.8 5.5 1.2 8.5-.5s5.5 1.2 8.5-.5"/>
+			<path d="M18 23.5c2.2-1.4 4.5-.2 5.4 1.4M26.5 23c2.5-1.5 5-.2 5.8 1.8"/>
+			<path d="M20 15.5c.8-2 2.2-3 1.4-5.2M27.5 14.5c.8-2 2.2-3 1.4-5.2" stroke-opacity="0.55"/>
+		</svg>`,
+	},
+	{
+		id: 'pork-trotter-rice',
+		price: 20,
+		unit: '碗',
+		name: '豬腳飯',
+		note: '軟糯鹵豬腳配鹵蛋與酸菜白飯',
+		svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M8 26h32c0 8.8-7.2 14.5-16 14.5S8 34.8 8 26Z" fill="currentColor" fill-opacity="0.08"/>
+			<path d="M8 26h32c0 8.8-7.2 14.5-16 14.5S8 34.8 8 26Z"/>
+			<path d="M17 40.5l-1.5 2.8h17L31 40.5"/>
+			<path d="M12 26c1.5-5.5 6-8.8 12-8.8s10.5 3.3 12 8.8"/>
+			<ellipse cx="19" cy="21.5" rx="4.2" ry="3" fill="currentColor" fill-opacity="0.14"/>
+			<ellipse cx="19" cy="21.5" rx="4.2" ry="3"/>
+			<ellipse cx="30" cy="22" rx="3.4" ry="2.6" fill="currentColor" fill-opacity="0.14"/>
+			<ellipse cx="30" cy="22" rx="3.4" ry="2.6"/>
+			<circle cx="30" cy="22" r="1" fill="currentColor" stroke="none"/>
+			<path d="M21 12.5c-.6-1.8.8-3 .2-4.8M27.5 12c-.6-1.8.8-3 .2-4.8" stroke-opacity="0.55"/>
+		</svg>`,
+	},
+	{
+		id: 'beef-kwayteow',
+		price: 25,
+		unit: '碗',
+		name: '牛肉粿條',
+		note: '現燙嫩牛肉配牛骨清湯與芹菜珠',
+		svg: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M8 25h32c0 9-7.2 15-16 15S8 34 8 25Z" fill="currentColor" fill-opacity="0.08"/>
+			<path d="M8 25h32c0 9-7.2 15-16 15S8 34 8 25Z"/>
+			<path d="M17 40l-1.5 3h17L31 40"/>
+			<path d="M13 25c2.2-5 6.8-7 11-6 4.2-1 8.8 1 11 6"/>
+			<path d="M16.5 22.5c2.4-2.2 5.4-2.2 7.5 0M24 22.5c2.4-2.2 5.4-2.2 7.5 0" fill="currentColor" fill-opacity="0.12"/>
+			<circle cx="20" cy="25.2" r="1" fill="currentColor" stroke="none"/>
+			<circle cx="24.5" cy="24.5" r="1" fill="currentColor" stroke="none"/>
+			<circle cx="28.5" cy="25.5" r="1" fill="currentColor" stroke="none"/>
+			<path d="M18 13.5c-.6-2 .8-3.2.2-5M24 12c-.6-2 .8-3.2.2-5M30 13.5c-.6-2 .8-3.2.2-5" stroke-opacity="0.55"/>
+		</svg>`,
+	},
+];
 ---
 
-<BaseLayout title="請食" description="隨緣請 Teochew.wiki 作者食頓潮汕小食，支持這座開源潮汕文化知識庫繼續生長。">
+<BaseLayout title="請食" description="如果 Teochew.wiki 幫助着汝，歡迎隨緣請我食頓粿條。">
 	<div class="container support-wrap">
 		<header class="support-head">
 			<div class="eyebrow">SUPPORT · 請食</div>
 			<h1>請食</h1>
 			<p class="support-lead">
-				如果 <code>Teochew.wiki</code> 幫你查到資料、聽懂一句潮州話，或喚起一點家鄉味道，歡迎隨緣請我食頓潮汕小食。全站內容永遠免費開源，所有支持都將用於域名續費與整理更多詞條。
+				如果 <code>Teochew.wiki</code> 幫助着汝，歡迎隨緣請我食頓粿條。
 			</p>
 		</header>
+
+		<section class="dish-grid" aria-label="潮汕小食菜單">
+			{dishes.map((dish) => (
+				<button
+					type="button"
+					class="dish-card"
+					data-dish-id={dish.id}
+					data-dish-name={dish.name}
+					data-dish-unit={dish.unit}
+					data-dish-price={dish.price}
+					aria-pressed="false"
+				>
+					<span class="dish-icon" set:html={dish.svg} />
+					<span class="dish-title-row">
+						<span class="dish-name">{dish.name}</span>
+						<span class="dish-price">¥{dish.price}</span>
+					</span>
+					<span class="dish-note">{dish.note}</span>
+				</button>
+			))}
+		</section>
 
 		<section class="pay-card" aria-label="掃碼請食">
 			<div class="pay-tabs" role="tablist" aria-label="支付方式">
@@ -38,7 +167,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				<span aria-hidden="true">·</span>
 				<button type="button" class="pay-save-link" id="pay-save">保存圖片</button>
 			</div>
-			<p class="pay-note">掃一掃隨緣即可，金額不拘，多謝相輔。</p>
+			<p class="pay-note" id="pay-note">掃一掃隨緣即可，金額不拘，多謝相輔。</p>
 		</section>
 
 		<p class="support-alt">
@@ -54,11 +183,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <script is:inline>
 	document.addEventListener('astro:page-load', () => {
 		const tabs = Array.from(document.querySelectorAll('.pay-tab'));
+		const dishes = Array.from(document.querySelectorAll('.dish-card'));
 		const img = document.getElementById('pay-qr-img');
 		const payee = document.getElementById('pay-payee');
+		const note = document.getElementById('pay-note');
 		const saveBtn = document.getElementById('pay-save');
-		if (!tabs.length || !img || !payee || !saveBtn) return;
+		if (!tabs.length || !img || !payee || !saveBtn || !note) return;
 
+		const DEFAULT_NOTE = '掃一掃隨緣即可，金額不拘，多謝相輔。';
 		const PAY = {
 			wechat: {
 				src: '/qr/wechat.svg',
@@ -75,6 +207,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		};
 
 		let current = 'wechat';
+		let selectedDish = null;
+
+		dishes.forEach((card) => {
+			if (card.dataset.bound) return;
+			card.dataset.bound = '1';
+			card.addEventListener('click', () => {
+				const id = card.getAttribute('data-dish-id');
+				if (selectedDish === id) {
+					selectedDish = null;
+					card.classList.remove('is-selected');
+					card.setAttribute('aria-pressed', 'false');
+					note.textContent = DEFAULT_NOTE;
+					return;
+				}
+				selectedDish = id;
+				dishes.forEach((c) => {
+					const active = c === card;
+					c.classList.toggle('is-selected', active);
+					c.setAttribute('aria-pressed', active ? 'true' : 'false');
+				});
+				const name = card.getAttribute('data-dish-name') || '';
+				const unit = card.getAttribute('data-dish-unit') || '份';
+				const price = card.getAttribute('data-dish-price') || '';
+				note.textContent = `已點一${unit}${name}（¥${price}）· 掃一掃隨緣即可`;
+			});
+		});
 
 		tabs.forEach((btn) => {
 			if (btn.dataset.bound) return;
@@ -132,13 +290,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
 	.support-wrap {
-		max-width: 680px;
+		max-width: 760px;
 		padding-top: 48px;
 	}
 
 	.support-head {
 		padding-bottom: 24px;
-		margin-bottom: 32px;
+		margin-bottom: 28px;
 		border-bottom: 1px solid var(--border);
 	}
 
@@ -150,7 +308,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 	.support-lead {
 		color: var(--text-muted);
-		font-size: 1.02rem;
+		font-size: 1.04rem;
 		line-height: 1.75;
 		margin: 0;
 	}
@@ -165,9 +323,84 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		color: var(--text);
 	}
 
+	.dish-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+		margin-bottom: 28px;
+	}
+
+	.dish-card {
+		appearance: none;
+		text-align: left;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 14px 16px;
+		border-radius: var(--radius);
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		color: var(--text);
+		font-family: inherit;
+		cursor: pointer;
+		transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+	}
+
+	.dish-card:hover {
+		border-color: var(--accent);
+		transform: translateY(-1px);
+	}
+
+	.dish-card.is-selected {
+		border-color: var(--accent);
+		background: color-mix(in srgb, var(--accent) 8%, var(--bg-elevated));
+	}
+
+	.dish-icon {
+		width: 36px;
+		height: 36px;
+		color: var(--accent);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 2px;
+	}
+
+	.dish-icon :global(svg) {
+		width: 36px;
+		height: 36px;
+	}
+
+	.dish-title-row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.dish-name {
+		font-family: var(--font-serif);
+		font-size: 1.02rem;
+		font-weight: 600;
+		color: var(--text);
+	}
+
+	.dish-price {
+		font-family: var(--font-mono);
+		font-size: 0.86rem;
+		color: var(--accent);
+		font-weight: 600;
+	}
+
+	.dish-note {
+		font-size: 0.8rem;
+		line-height: 1.5;
+		color: var(--text-muted);
+	}
+
 	.pay-card {
 		max-width: 340px;
-		margin: 0 auto 32px;
+		margin: 0 auto 30px;
 		padding: 24px 24px 22px;
 		border-radius: var(--radius);
 		background: var(--bg-elevated);
@@ -268,5 +501,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		color: var(--accent);
 		text-decoration: underline;
 		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 640px) {
+		.dish-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 </style>
