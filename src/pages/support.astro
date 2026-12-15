@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const dishes = [
+	{
+		id: 'ta-mian',
+		price: 5,
+		unit: '碗',
+		name: '燋麵',
+		note: '一碗干撈拌麵配蔥花與沙茶醬香',
+		svg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M12 30h40c0 12-8.5 20-20 20S12 42 12 30Z"/>
+			<path d="M22 50l-2 6h24l-2-6"/>
+			<path d="M18 30c2-6 8-8 14-6 6-2 12 0 14 6"/>
+			<path d="M22 28c4-3 8-3 12 0M30 28c4-3 8-3 12 0"/>
+			<path d="M20 12l16 14M28 10l12 16"/>
+		</svg>`,
+	},
+	{
+		id: 'cheung-fun',
+		price: 7,
+		unit: '盤',
+		name: '腸粉',
+		note: '一盤滑嫩米漿腸粉淋上鹹香滷汁',
+		svg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<ellipse cx="32" cy="40" rx="24" ry="11"/>
+			<ellipse cx="32" cy="40" rx="18" ry="7"/>
+			<rect x="17" y="29" width="13" height="9" rx="4.5"/>
+			<rect x="33" y="29" width="14" height="9" rx="4.5"/>
+			<path d="M22 25c2 2 5 2 7 0M36 25c2 2 5 2 7 0"/>
+			<path d="M24 18c0-3 2-4 2-6M38 18c0-3 2-4 2-6"/>
+		</svg>`,
+	},
+	{
+		id: 'pork-kwayteow',
+		price: 10,
+		unit: '碗',
+		name: '豬肉粿條',
+		note: '一碗清鮮大骨湯底配瘦肉與粿條',
+		svg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M10 30h44c0 13-9.5 21-22 21S10 43 10 30Z"/>
+			<path d="M22 51l-2 5h24l-2-5"/>
+			<path d="M16 30c3-7 9-9 16-7 7-2 13 0 16 7"/>
+			<circle cx="24" cy="25" r="3"/>
+			<circle cx="38" cy="24" r="3.5"/>
+			<path d="M26 16c-1-3 1-5 0-7M34 15c-1-3 1-5 0-7M42 16c-1-3 1-5 0-7"/>
+		</svg>`,
+	},
+	{
+		id: 'wet-beef-kwayteow',
+		price: 15,
+		unit: '盤',
+		name: '濕炒牛肉',
+		note: '一盤猛火鑊氣沙茶芥藍濕炒牛肉粿條',
+		svg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<ellipse cx="32" cy="41" rx="25" ry="11"/>
+			<path d="M16 36c3-6 9-9 16-8 7-1 13 2 16 8"/>
+			<path d="M20 38c4-3 8 2 12-1s8 2 12-1"/>
+			<path d="M23 29c3-2 6 0 7 2M35 28c4-2 7 0 8 3"/>
+			<path d="M28 19c1-3 3-4 2-7M36 19c1-3 3-4 2-7"/>
+		</svg>`,
+	},
+	{
+		id: 'pork-trotter-rice',
+		price: 20,
+		unit: '碗',
+		name: '豬腳飯',
+		note: '一碗軟糯鹵豬腳配鹵蛋與酸菜白飯',
+		svg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M12 31h40c0 12-8.5 20-20 20S12 43 12 31Z"/>
+			<path d="M22 51l-2 5h24l-2-5"/>
+			<path d="M16 31c1-6 6-10 13-10 4 0 7 2 10 4 4-2 9 1 9 6"/>
+			<ellipse cx="40" cy="25" rx="4.5" ry="3.5"/>
+			<circle cx="24" cy="26" r="4"/>
+			<path d="M22 25l4 2"/>
+		</svg>`,
+	},
+	{
+		id: 'beef-kwayteow',
+		price: 25,
+		unit: '碗',
+		name: '牛肉粿條',
+		note: '一碗現燙嫩牛肉配牛骨清湯與芹菜珠',
+		svg: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M9 29h46c0 14-10 22-23 22S9 43 9 29Z"/>
+			<path d="M21 51l-2 5h26l-2-5"/>
+			<path d="M15 29c3-8 10-10 17-8 7-2 14 0 17 8"/>
+			<path d="M21 25c2-2 5-2 7 0M34 24c3-2 6-2 9 0M26 29c3-1 6-1 9 0"/>
+			<path d="M22 14c-1-3 1-5 0-7M32 13c-1-3 1-5 0-7M42 14c-1-3 1-5 0-7"/>
+		</svg>`,
+	},
+];
+---
+
+<BaseLayout title="請食" description="請 Teochew.wiki 作者食一碗燋麵或牛肉粿條，支持這座開源潮汕文化知識庫繼續生長。">
+	<div class="container support-wrap">
+		<header class="support-head">
+			<div class="eyebrow">BUY ME A TEOCHEW MEAL · 請食</div>
+			<h1>請我食頓潮汕小食</h1>
+			<p class="support-lead">
+				如果 <code>Teochew.wiki</code> 幫到你查到資料、聽懂一句潮州話，或喚起一點家鄉味道，歡迎隨緣「請食」——全站內容永遠免費開源，所有支持都將用於域名續費與整理更多詞條。
+			</p>
+		</header>
+
+		<div class="menu-grid">
+			{dishes.map((dish) => (
+				<button
+					type="button"
+					class="dish-card"
+					data-dish-name={`${dish.unit}${dish.name}`}
+					data-dish-price={dish.price}
+				>
+					<div class="dish-icon" set:html={dish.svg} />
+					<div class="dish-top">
+						<span class="dish-title">一{dish.unit}{dish.name}</span>
+						<span class="dish-price">¥{dish.price}</span>
+					</div>
+					<p class="dish-note">{dish.note}</p>
+					<span class="dish-cta">請食這{dish.unit} →</span>
+				</button>
+			))}
+		</div>
+
+		<div class="support-panel" id="support-panel" hidden>
+			<div class="panel-inner">
+				<div>
+					<div class="eyebrow">THANK YOU · 感謝相輔</div>
+					<h2 id="panel-title">請食一碗燋麵 · ¥5</h2>
+					<p class="panel-desc">
+						多謝你的心意！目前站點剛上線，暫未掛出公開收款碼——如果你想請食，歡迎直接來信
+						<a href="mailto:contact@teochew.wiki">contact@teochew.wiki</a>，或者在 GitHub 給
+						<a href="https://github.com/SateChan/teochew-wiki" target="_blank" rel="noopener noreferrer">SateChan/teochew-wiki</a>
+						點一顆 Star，對我們同樣是莫大的鼓勵。
+					</p>
+				</div>
+				<button type="button" class="btn btn-secondary" id="panel-close">收起</button>
+			</div>
+		</div>
+	</div>
+</BaseLayout>
+
+<script is:inline>
+	document.addEventListener('astro:page-load', () => {
+		const panel = document.getElementById('support-panel');
+		const panelTitle = document.getElementById('panel-title');
+		const closeBtn = document.getElementById('panel-close');
+		if (!panel || !panelTitle) return;
+
+		document.querySelectorAll('.dish-card').forEach((card) => {
+			if (card.dataset.bound) return;
+			card.dataset.bound = '1';
+			card.addEventListener('click', () => {
+				const name = card.getAttribute('data-dish-name') || '';
+				const price = card.getAttribute('data-dish-price') || '';
+				panelTitle.textContent = `請食一${name} · ¥${price}`;
+				panel.hidden = false;
+				panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+			});
+		});
+
+		if (closeBtn && !closeBtn.dataset.bound) {
+			closeBtn.dataset.bound = '1';
+			closeBtn.addEventListener('click', () => {
+				panel.hidden = true;
+			});
+		}
+	});
+</script>
+
+<style>
+	.support-wrap {
+		padding-top: 48px;
+	}
+
+	.support-head {
+		max-width: 68ch;
+		padding-bottom: 28px;
+		border-bottom: 1px solid var(--border);
+		margin-bottom: 36px;
+	}
+
+	.support-head h1 {
+		font-family: var(--font-serif);
+		font-size: 2.15rem;
+		margin: 10px 0 12px;
+	}
+
+	.support-lead {
+		color: var(--text-muted);
+		font-size: 1.02rem;
+		margin: 0;
+	}
+
+	.support-lead code {
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+		padding: 2px 6px;
+		border-radius: 6px;
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+	}
+
+	.menu-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 18px;
+	}
+
+	.dish-card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		text-align: left;
+		padding: 24px;
+		border-radius: var(--radius);
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		color: var(--text);
+		cursor: pointer;
+		font-family: inherit;
+		transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+	}
+
+	.dish-card:hover {
+		transform: translateY(-3px);
+		border-color: var(--accent);
+	}
+
+	.dish-icon {
+		width: 54px;
+		height: 54px;
+		color: var(--accent);
+		margin-bottom: 14px;
+	}
+
+	.dish-icon :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+
+	.dish-top {
+		width: 100%;
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 8px;
+	}
+
+	.dish-title {
+		font-family: var(--font-serif);
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+
+	.dish-price {
+		font-family: var(--font-mono);
+		font-size: 1.05rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+
+	.dish-note {
+		font-size: 0.9rem;
+		color: var(--text-muted);
+		margin: 0 0 18px;
+		flex: 1;
+	}
+
+	.dish-cta {
+		font-size: 0.86rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+
+	.support-panel {
+		margin-top: 28px;
+		padding: 26px 28px;
+		border-radius: var(--radius);
+		background: var(--bg-subtle);
+		border: 1px solid var(--accent);
+	}
+
+	.panel-inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+	}
+
+	.panel-inner h2 {
+		font-family: var(--font-serif);
+		font-size: 1.35rem;
+		margin: 6px 0 8px;
+	}
+
+	.panel-desc {
+		margin: 0;
+		color: var(--text-muted);
+		max-width: 64ch;
+		font-size: 0.94rem;
+	}
+
+	.panel-desc a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 900px) {
+		.menu-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 580px) {
+		.menu-grid {
+			grid-template-columns: 1fr;
+		}
+		.panel-inner {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+</style>
