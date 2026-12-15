@@ -11,6 +11,7 @@ export async function GET() {
 		'> 面向人類與 AI 的潮汕文化、潮州話、飲食與歷史開源知識庫（CC BY-SA 4.0）。',
 		'',
 		'- Website: https://teochew.wiki/',
+		'- Teochew IME (Desktop Rime): https://teochew.wiki/ime/',
 		'- GitHub: https://github.com/SateChan/teochew-wiki',
 		'- Contact: contact@teochew.wiki',
 		'',
