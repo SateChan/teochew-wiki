@@ -109,6 +109,51 @@ const articleSchema = [
 				<Content />
 			</div>
 
+			{(entry.data.appleMapGuide || entry.data.places.length > 0) && (
+				<section class="maps-box" aria-label="Apple 地圖指南">
+					<div class="maps-head">
+						<div>
+							<div class="eyebrow">APPLE MAPS GUIDE</div>
+							<h2 class="maps-title">
+								{entry.data.appleMapGuide?.title ?? '地點參考'}
+							</h2>
+						</div>
+						{entry.data.appleMapGuide && (
+							<a
+								href={entry.data.appleMapGuide.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn btn-primary maps-btn"
+							>
+								在 Apple 地圖打開指南 ↗
+							</a>
+						)}
+					</div>
+
+					{entry.data.places.length > 0 && (
+						<ul class="places-list">
+							{entry.data.places.map((place) => (
+								<li>
+									<a
+										href={place.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="place-item"
+									>
+										<div>
+											<span class="place-name">{place.name}</span>
+											{place.area && <span class="place-area">{place.area}</span>}
+											{place.note && <p class="place-note">{place.note}</p>}
+										</div>
+										<span class="place-open">地圖 ↗</span>
+									</a>
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+			)}
+
 			<div class="article-footer">
 				<a href={githubEditUrl} target="_blank" rel="noopener noreferrer" class="edit-link">
 					在 GitHub 上編輯此詞條 ↗
@@ -359,6 +404,82 @@ const articleSchema = [
 
 	.toc li a:hover {
 		color: var(--text);
+	}
+
+	.maps-box {
+		margin-top: 36px;
+		padding: 22px 24px;
+		border-radius: var(--radius);
+		background: var(--bg-subtle);
+		border: 1px solid var(--border);
+	}
+
+	.maps-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+	}
+
+	.maps-title {
+		font-family: var(--font-serif);
+		font-size: 1.2rem;
+		margin: 4px 0 0;
+	}
+
+	.maps-btn {
+		padding: 9px 16px;
+		font-size: 0.86rem;
+	}
+
+	.places-list {
+		list-style: none;
+		margin: 18px 0 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	.place-item {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+		padding: 12px 16px;
+		border-radius: 10px;
+		background: var(--bg-elevated);
+		border: 1px solid var(--border);
+		transition: border-color 0.15s ease;
+	}
+
+	.place-item:hover {
+		border-color: var(--accent);
+	}
+
+	.place-name {
+		font-weight: 600;
+		font-size: 0.95rem;
+	}
+
+	.place-area {
+		margin-left: 8px;
+		font-size: 0.8rem;
+		color: var(--text-faint);
+	}
+
+	.place-note {
+		margin: 4px 0 0;
+		font-size: 0.86rem;
+		color: var(--text-muted);
+	}
+
+	.place-open {
+		font-size: 0.84rem;
+		color: var(--accent);
+		font-weight: 500;
+		flex-shrink: 0;
 	}
 
 	@media (max-width: 1080px) {

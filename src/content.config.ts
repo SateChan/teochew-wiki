@@ -11,6 +11,22 @@ const wiki = defineCollection({
 		readingTime: z.string().default('5 分鐘'),
 		featured: z.boolean().default(false),
 		tags: z.array(z.string()).default([]),
+		appleMapGuide: z
+			.object({
+				title: z.string(),
+				url: z.string().url(),
+			})
+			.optional(),
+		places: z
+			.array(
+				z.object({
+					name: z.string(),
+					area: z.string().optional(),
+					note: z.string().optional(),
+					url: z.string().url(),
+				})
+			)
+			.default([]),
 	}),
 });
 
