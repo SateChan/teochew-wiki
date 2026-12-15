@@ -150,7 +150,7 @@ const dishes = [
 					支付寶
 				</button>
 				<button type="button" class="pay-tab" role="tab" aria-selected="false" data-pay="kofi">
-					海外 Ko-fi
+					Ko-fi
 				</button>
 			</div>
 
@@ -166,7 +166,28 @@ const dishes = [
 			</div>
 
 			<div class="pay-kofi-box" id="pay-kofi-box" hidden>
-				<p class="pay-kofi-desc">支持 PayPal、Visa / Mastercard 與海外銀行卡</p>
+				<div class="pay-logos" aria-label="支持 PayPal、Visa、Mastercard">
+					<span class="pay-logo-badge" title="PayPal">
+						<svg viewBox="0 0 72 22" width="58" height="18" aria-hidden="true">
+							<path d="M10.4 3.5H5.5c-.4 0-.7.3-.8.6L2.6 17.5c-.1.3.2.6.5.6h2.4c.4 0 .7-.3.8-.6l.6-3.7c.1-.4.4-.6.8-.6h1.8c3.6 0 5.7-1.7 6.2-5.2.3-1.5 0-2.7-.7-3.5-.8-.8-2.2-1-4.6-1zm.6 4.7c-.3 1.9-1.8 1.9-3.2 1.9h-.8l.6-3.6c0-.2.2-.4.4-.4h.4c1 0 1.9 0 2.4.6.3.3.4.8.2 1.5z" fill="#003087"/>
+							<path d="M15.8 7.8c-.6 3.1-2.7 4.6-6.1 4.6H8.3l-.9 5.5c0 .3.2.5.4.5h2.1c.3 0 .6-.2.7-.5l.5-3.2c.1-.3.3-.5.7-.5h1.5c3.1 0 5-1.5 5.4-4.5.2-1.3 0-2.3-.6-3-.2-.2-.5-.4-.8-.6-.3.6-.8 1.2-1.5 1.7z" fill="#0070BA"/>
+							<text x="22" y="15.2" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" font-style="italic" fill="#003087">Pay</text>
+							<text x="43" y="15.2" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="800" font-style="italic" fill="#0070BA">Pal</text>
+						</svg>
+					</span>
+					<span class="pay-logo-badge" title="Visa">
+						<svg viewBox="0 0 54 22" width="44" height="18" aria-hidden="true">
+							<text x="27" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="900" font-style="italic" letter-spacing="0.5" fill="#1A1F71">VISA</text>
+						</svg>
+					</span>
+					<span class="pay-logo-badge" title="Mastercard">
+						<svg viewBox="0 0 38 22" width="32" height="18" aria-hidden="true">
+							<circle cx="14" cy="11" r="7.5" fill="#EB001B"/>
+							<circle cx="24" cy="11" r="7.5" fill="#F79E1B"/>
+							<path d="M19 5.1a7.5 7.5 0 0 0 0 11.8 7.5 7.5 0 0 0 0-11.8z" fill="#FF5F00"/>
+						</svg>
+					</span>
+				</div>
 				<a
 					class="pay-kofi-btn"
 					href="https://ko-fi.com/lauuipin"
@@ -182,7 +203,7 @@ const dishes = [
 				<span aria-hidden="true" id="pay-meta-sep">·</span>
 				<button type="button" class="pay-save-link" id="pay-save">保存圖片</button>
 			</div>
-			<p class="pay-note" id="pay-note">掃一掃隨緣即可，金額不拘，多謝相輔。</p>
+			<p class="pay-note" id="pay-note" hidden></p>
 		</section>
 
 		<p class="support-alt">
@@ -236,7 +257,8 @@ const dishes = [
 					selectedDish = null;
 					card.classList.remove('is-selected');
 					card.setAttribute('aria-pressed', 'false');
-					note.textContent = DEFAULT_NOTE;
+					note.textContent = '';
+					note.hidden = true;
 					return;
 				}
 				selectedDish = id;
@@ -248,7 +270,8 @@ const dishes = [
 				const name = card.getAttribute('data-dish-name') || '';
 				const unit = card.getAttribute('data-dish-unit') || '份';
 				const price = card.getAttribute('data-dish-price') || '';
-				note.textContent = `已點一${unit}${name}（¥${price}）· 掃一掃隨緣即可`;
+				note.textContent = `已點一${unit}${name}（¥${price}）`;
+				note.hidden = false;
 			});
 		});
 
@@ -490,11 +513,11 @@ const dishes = [
 
 	.pay-kofi-box {
 		width: 100%;
-		padding: 28px 12px 24px;
+		padding: 20px 8px 18px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 16px;
+		gap: 18px;
 	}
 
 	.pay-kofi-box[hidden],
@@ -503,11 +526,22 @@ const dishes = [
 		display: none !important;
 	}
 
-	.pay-kofi-desc {
-		margin: 0;
-		font-size: 0.88rem;
-		line-height: 1.6;
-		color: var(--text-muted);
+	.pay-logos {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+	}
+
+	.pay-logo-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 30px;
+		padding: 0 9px;
+		border-radius: 6px;
+		background: #ffffff;
+		border: 1px solid var(--border);
 	}
 
 	.pay-kofi-btn {
