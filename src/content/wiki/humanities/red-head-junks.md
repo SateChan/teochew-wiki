@@ -1,7 +1,7 @@
 ---
 title: 紅頭船：潮汕人與南洋的跨海記憶
 description: 從樟林古港揚帆出海，承載了數百年潮人「過番」謀生與僑批往來的時代印記。
-category: history
+category: humanities
 order: 1
 readingTime: 4 分鐘
 featured: true

@@ -1,4 +1,4 @@
-export type CategoryKey = 'language' | 'food' | 'history' | 'culture';
+export type CategoryKey = 'humanities' | 'language' | 'travel';
 
 export interface CategoryMeta {
 	key: CategoryKey;
@@ -9,33 +9,26 @@ export interface CategoryMeta {
 }
 
 export const CATEGORIES: Record<CategoryKey, CategoryMeta> = {
-	language: {
-		key: 'language',
-		name: '潮州話與方言',
-		enName: 'Language',
-		summary: '保留古漢語八音系統與文白異讀的南國雅言，收錄拼音、俗語與日常會話。',
-		accent: '#9A3412',
-	},
-	food: {
-		key: 'food',
-		name: '飲食與工夫茶',
-		enName: 'Cuisine & Tea',
-		summary: '從一壺三杯的工夫茶道到牛肉火鍋、粿品與生醃，記錄潮汕人的味覺哲學。',
-		accent: '#B45309',
-	},
-	history: {
-		key: 'history',
-		name: '歷史與海絲',
-		enName: 'History',
-		summary: '韓江流域的古城文脈、紅頭船出海與跨洋過番的潮人華僑記憶。',
+	humanities: {
+		key: 'humanities',
+		name: '人文地理',
+		enName: 'Humanities & Geography',
+		summary: '潮汕歷史沿革、紅頭船海絲記憶、民俗非遺與韓江流域地方風物。',
 		accent: '#1E40AF',
 	},
-	culture: {
-		key: 'culture',
-		name: '民俗與非遺',
-		enName: 'Folklore & Craft',
-		summary: '英歌舞的鼓點、營老爺的煙火、潮劇唱腔以及嵌瓷木雕裏的匠心。',
-		accent: '#065F46',
+	language: {
+		key: 'language',
+		name: '語言文字',
+		enName: 'Language & Script',
+		summary: '保留古漢語八音與文白異讀的潮州話，收錄音韻、詞彙與傳統漢字寫法。',
+		accent: '#9A3412',
+	},
+	travel: {
+		key: 'travel',
+		name: '旅遊手冊',
+		enName: 'Travel Guide',
+		summary: '潮汕飲食地圖、工夫茶席體驗、古城街巷與在地實用指南。',
+		accent: '#B45309',
 	},
 };
 

@@ -16,7 +16,7 @@ const { Content, headings } = await render(entry);
 
 const allEntries = await getCollection('wiki');
 const ordered = [...allEntries].sort((a, b) => {
-	const catOrder = ['language', 'food', 'history', 'culture'];
+	const catOrder = ['humanities', 'language', 'travel'];
 	const diff = catOrder.indexOf(a.data.category) - catOrder.indexOf(b.data.category);
 	return diff !== 0 ? diff : a.data.order - b.data.order;
 });

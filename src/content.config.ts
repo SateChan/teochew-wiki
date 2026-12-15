@@ -6,7 +6,7 @@ const wiki = defineCollection({
 	schema: z.object({
 		title: z.string(),
 		description: z.string(),
-		category: z.enum(['language', 'food', 'history', 'culture']),
+		category: z.enum(['humanities', 'language', 'travel']),
 		order: z.number().default(99),
 		readingTime: z.string().default('5 分鐘'),
 		featured: z.boolean().default(false),

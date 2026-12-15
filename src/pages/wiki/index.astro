@@ -7,7 +7,7 @@ const allEntries = await getCollection('wiki');
 const sorted = [...allEntries].sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Wiki 目錄" description="按潮州話、飲食與工夫茶、歷史與海絲、民俗與非遺分類瀏覽 Teochew.wiki 全部詞條。">
+<BaseLayout title="Wiki 目錄" description="按人文地理、語言文字、旅遊手冊分類瀏覽 Teochew.wiki 全部詞條。">
 	<div class="container wiki-index">
 		<header class="index-header">
 			<div>

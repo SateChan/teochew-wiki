@@ -1,7 +1,7 @@
 ---
 title: 潮汕工夫茶：一壺三杯裏的慢哲學
 description: 並非某一種茶葉的名字，而是一套將水、火、器、心融爲一體的潮汕日常待客禮儀。
-category: food
+category: travel
 order: 1
 readingTime: 4 分鐘
 featured: true

@@ -1,8 +1,8 @@
 ---
 title: 英歌舞：鼓點與臉譜裏的潮汕血脈
 description: 融南派武術、戲劇臉譜與民間舞蹈於一體，每逢新春與迎神賽會震撼街巷。
-category: culture
-order: 1
+category: humanities
+order: 2
 readingTime: 3 分鐘
 featured: true
 tags:
