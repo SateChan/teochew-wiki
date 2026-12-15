@@ -337,7 +337,7 @@ const jsonLd = {
 						{ delay: 210, preedit: 'sia', cands: [['寫', 'siá'], ['謝', 'sià'], ['石', 'siàh'], ['社', 'siǎ']] },
 						{ delay: 210, preedit: 'sian', cands: [['單', 'siân'], ['善', 'siǎn'], ['洗', 'sián'], ['扇', 'siàn']] },
 						{ delay: 240, preedit: 'siang', cands: [['上', 'siǎng'], ['想', 'siáng'], ['像', 'siǎng'], ['相', 'siàng']] },
-						{ delay: 280, preedit: 'siang p', cands: [['相比', 'siang pí'], ['商品', 'siang phín'], ['上班', 'siǎng pan'], ['相反', '→ siang huán']] },
+						{ delay: 280, preedit: 'siang p', cands: [['相比', 'siang pí'], ['商品', 'siang phín'], ['上班', '→ tsiǒⁿ pan'], ['相反', '→ siang huán']] },
 						{ delay: 240, preedit: 'siang pa', cands: [['想把', 'siáng pá'], ['上吧', 'siǎng pā'], ['上', 'siǎng'], ['想', 'siáng']] },
 						{ delay: 1150, preedit: 'siang pat', cands: [['相別', '→ sio pat', true], ['上別', 'siǎng pat'], ['上', 'siǎng'], ['想', 'siáng']] },
 						{ delay: 1850, commit: '相別' },
@@ -842,8 +842,9 @@ const jsonLd = {
 	}
 
 	.rime-popup {
-		width: 100%;
-		max-width: 340px;
+		width: fit-content;
+		min-width: 210px;
+		max-width: 100%;
 		background: #1b1a18;
 		border: 1px solid #33302c;
 		border-radius: 10px;
@@ -879,16 +880,18 @@ const jsonLd = {
 	}
 
 	.rime-cands {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr);
+		row-gap: 4px;
 	}
 
 	.ime-demo-card :global(.rime-cand) {
-		display: flex;
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-column: 1 / -1;
 		align-items: baseline;
-		gap: 7px;
-		padding: 3.5px 8px;
+		column-gap: 6px;
+		padding: 3.5px 9px;
 		border-radius: 6px;
 		font-size: 0.88rem;
 		line-height: 1.45;
@@ -902,13 +905,11 @@ const jsonLd = {
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
 		color: #a8a29e;
-		flex-shrink: 0;
 	}
 
 	.ime-demo-card :global(.rime-cand .txt) {
 		color: #f5f2eb;
-		flex-shrink: 0;
-		min-width: 3.4em;
+		white-space: nowrap;
 	}
 
 	.ime-demo-card :global(.rime-cand.active .txt) {
@@ -917,6 +918,7 @@ const jsonLd = {
 	}
 
 	.ime-demo-card :global(.rime-cand .cmt) {
+		padding-left: 14px;
 		text-align: left;
 		font-family: var(--font-mono);
 		font-size: 0.78rem;
