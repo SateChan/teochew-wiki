@@ -1,2 +1,2 @@
-123c412bd887d8e998c0773ddd0d7c193fb50681dbe4ac0d23c98920cf333a10  jiaupheng-rime-setup.exe
-71f9ea4b5ac4743fd05f6961c15f83377133a9b554b0e2b48a330c7f14b874df  jiaupheng-rime-bundle.zip
+28171bd47a1718f5f2aec1a3b4125f4713b82d0c38920676c946b7d7395d5685  jiaupheng-rime-setup.exe
+aab6bde0dbba6e53529fc7f77e230201c882fc28e910c7324c9453098eb2e66f  jiaupheng-rime-bundle.zip
